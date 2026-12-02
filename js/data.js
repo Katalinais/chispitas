@@ -215,7 +215,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/29CqIhaoPStcIs4mk7T0lv",
     favoriteLine: "¿Y ahora cómo te digo que me enamoré? De tu piel, de tu boca, de cómo hablas, de tus cosas, De cómo esquivas los Te Quiero, tú me encantas porque estás loca, De tu voz, de tus miedos, de tus victorias y tus derrotas. Fue tan fácil para ti enamorarme con tu corazón",
     lineTimes: [[149.46, 0], [151.65, 5]], // [line start (s), index of its first word]
-    why: "Al final, fue increíblemente fácil enamorarme de tu corazón. De tu manera de actuar ante las cosas, de los sentimientos que te mueven, de lo sensible que eres, de lo mucho que te importa todo y hasta de lo irritable que puedes llegar a ser. Me enamoré de esa forma tan tuya de sentir las cosas y de cada pequeño detalle que te hace ser tú.",
+    why: "Al final, fue increíblemente fácil enamorarme de tu corazón. De tu manera de actuar ante las cosas, de los sentimientos que te mueven, de lo sensible que eres, de lo mucho que te importa todo y hasta de lo irritable que puedes llegar a ser. Me enamoré de esa forma tan tuya de sentir las cosas y de cada pequeño detalle que te hace ser tú,",
     photo: ""
   },
   // ---- Camp 12 ---- (line plays 0:43.86–0:51.23, synced with lyrics)  · note: whole song
@@ -479,16 +479,16 @@ const BONUS_SONGS = [
 
 /* Campfire: things I like about her (10–20). They pop out as sparks. */
 const CAMPFIRE_REASONS = [
-  "[Tu risa cuando...]",
-  "[Cómo te emocionas con...]",
-  "[Cosa que me gusta de ti 3]",
-  "[Cosa que me gusta de ti 4]",
-  "[Cosa que me gusta de ti 5]",
-  "[Cosa que me gusta de ti 6]",
-  "[Cosa que me gusta de ti 7]",
-  "[Cosa que me gusta de ti 8]",
-  "[Cosa que me gusta de ti 9]",
-  "[Cosa que me gusta de ti 10]",
+  "Lo cool, misteriosa y tierna que eres",
+  "Como te tocas los piecitos",
+  "Tu forma de sonreír",
+  "Tus chistes malos",
+  "Cuando te asustas en las pelis de terror que tu pones",
+  "Lo roja que te pones cuando algo te da pena",
+  "La carita triste que pones como el gato",
+  "Tu mirada",
+  "Lo montadora que eres",
+  "Tu capacidad para hacer drama",
 ];
 
 /* Constellation: stars holding memories (6–10). Touching them all draws a heart. */
