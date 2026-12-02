@@ -493,14 +493,14 @@ const CAMPFIRE_REASONS = [
 
 /* Constellation: stars holding memories (6–10). Touching them all draws a heart. */
 const CONSTELLATION = [
-  { title: "[Recuerdo 1]", text: "[Detalle]" },
-  { title: "[Recuerdo 2]", text: "[Detalle]" },
-  { title: "[Recuerdo 3]", text: "[Detalle]" },
-  { title: "[Recuerdo 4]", text: "[Detalle]" },
-  { title: "[Recuerdo 5]", text: "[Detalle]" },
-  { title: "[Recuerdo 6]", text: "[Detalle]" },
-  { title: "[Recuerdo 7]", text: "[Detalle]" },
-  { title: "[Recuerdo 8]", text: "[Detalle]" },
+  { title: "Tu cumpleaños", text: "Recuerdo como desde el inicio quise hacer parte de tu vida, pues en la invitación a tu cumpleaños sentí que lo estaba logrando. Nunca había manejado fuera de la ciudad pero no dudé ni por un segundo que yo los podía llevar hasta Duitama." },
+  { title: "La bolirana", text: "Como olvidar ese día, mi autismo me ayudo de sobremanera a conquistarte, sacrifiqué un tobillo sin imaginar todo lo que estaba ganado." },
+  { title: "Picnic", text: "Aunque terminaste incluyendo a Mafe a nuestro plan, ese día me di cuenta que quería escucharte siempre, que contigo no me iba a aburrir jamás." },
+  { title: "Las Flores", text: "Ese inolvidable día, fui a despedirme de ti y salí con flores y eso que eras tú la que se iba, yo ya estaba feliz de haber compartido un rato contigo y remataste lo feliz que estaba regalándome esas flores" },
+  { title: "Overcooked", text: "Me acuerdo de esas primeras salidas y lo feliz que yo estaba, quería conocerte más y más, siempre que nos veíamos quedaba con más ganas de ti. No me importaba que me la montaras por lo mala que era jugando, cuando no era precisamente yo la que entre más tarde se hacía peor jugaba" },
+  { title: "La piña colada", text: "Todo lo que debo agradecerle a esa piña colada, a la desmedida locura que manejaba ese día y a mi enorme valentía con la que ese día te dije: antes o después de ti? " },
+  { title: "El cine", text: "Como olvidar ese día de cine, la película no me dio miedo porque solo me la pasé pensando en como agarrarte la mano, estaba absolutamente nerviosa, no podía pensar con claridad." },
+  { title: "Legos", text: "Me hace muy feliz remontarme solo unas tardes atrás, porque me recuerda como de a pocos hemos ido construyendo esto tan lindo, esa tarde se sintió como si todo encajara a la perfección." },
 ];
 
 /* Map. kind: "visited" (📍 we've been there / reminds me of you) or "planned" (⛰️ I want to go with you).
