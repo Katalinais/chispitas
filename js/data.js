@@ -245,7 +245,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/05xgON7xWm3yN1yarMHdBv",
     favoriteLine: "Y siempre que quieras a la hora que lo quieras voy a estar contigo ahí, escondidos hasta el fin, juntos donde nadie pueda ir",
     lineTimes: [[73.46, 0], [75.96, 4], [79.13, 10], [82.04, 15], [87.84, 20], [91.13, 22]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Quiero que sepas que siempre puedes contar conmigo, a la hora que sea y siempre que lo necesites. Quiero acompañarte en tus mejores días, celebrar tus alegrías y también estar a tu lado en los días difíciles, cuando sientas que todo pesa un poquito más. Quiero ser esa persona a la que puedas acudir sin pensarlo dos veces, con quien puedas sentirte tranquila. Juntas, siempre encontrando nuestro lugar, incluso donde nadie más pueda llegar.",
     photo: ""
   },
   // ---- Camp 14 ---- (line plays 0:27.05–0:47.57, synced with lyrics)  · note: whole song
@@ -260,7 +260,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/27aIkG6qb03S40uNAorXkM",
     favoriteLine: "Lo que me resta de vida se me hace poco pa tanto que siento que quiero darte ya viendola bien no me va alcanzar, la perfección es de Dios y a ti Dios la neta cuando te hizo y te puso la belleza se le fueron cucharadas de más",
     lineTimes: [[27.05, 0], [30.39, 10], [32.69, 17], [37.84, 24], [40.86, 35], [43.3, 43]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "La verdad, no tengo mucho más que decir. Siento que la vida se me va a quedar corta para todo lo que quiero darte y, si hablamos de lo hermosa que eres, creo que tampoco voy a encontrar nunca las palabras suficientes. Dios definitivamente se emocionó cuando te estaba haciendo, porque se le fueron unas cuantas cucharadas de más con tu belleza.",
     photo: ""
   },
   // ---- Camp 15 ---- (line plays 0:57.35–1:19.52, synced with lyrics)
@@ -275,7 +275,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/3AIVCSqTfDX9NxStqhi80S",
     favoriteLine: "Porque has de saber que yo estoy hecho pa ti, Has de saber que tu estás hecha pa mi, pa mi, pa mi, así a la medida, donde andabas perdida. Le doy gracias a Dios porque me mando lo que tanto pedía",
     lineTimes: [[57.35, 0], [62.38, 10], [67.74, 23], [72.52, 30]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Te lo dije alguna vez, contigo sentí que la vida me había dado incluso más de lo que alguna vez me atreví a pedir. Realmente creo que estás hecha para mí, que hay algo en ti que encaja de una manera que nunca habría sabido explicar. Y espero poder ser para ti eso mismo que tú eres para mí, alguien con quien sientas que la vida te sorprendió de la manera más bonita.",
     photo: ""
   },
   // ---- Camp 16 ---- (line plays 0:11.84–0:37.23, synced with lyrics)  · note: whole song?
@@ -290,7 +290,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/7amQluC4Fu6q8OYJOyPO3y",
     favoriteLine: "Si me dieran a elegir una vez más te elegiría sin pensarlo, es que no hay nada que pensar, que no existe ni motivo ni razón, para dudarlo ni un segundo, porque tu has sido lo mejor que tocó este corazón",
     lineTimes: [[11.84, 0], [16.1, 8], [19.81, 12], [22.99, 19], [32.21, 31]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Si me dieran la oportunidad de volver a empezar, volvería a elegirte. Porque cada día encuentro más razones para querer seguir compartiendo mi vida contigo. No tengo que pensarlo demasiado ni buscar motivos, simplemente sé que eres alguien con quien quiero estar.",
     photo: ""
   },
   // ---- Camp 17 ---- (line plays 0:00.34–0:19.02, synced with lyrics)  · note: whole song?
