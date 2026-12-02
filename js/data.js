@@ -9,9 +9,9 @@
    ===================================================================== */
 
 const CONFIG = {
-  herName: "[NOMBRE]",
-  myName: "[MI NOMBRE]",
-  herNickname: "[APODO, si tienes uno]",
+  herName: "Chispitas",
+  myName: "Kata",
+  herNickname: "Quesito",
   metOn: "2025-08-07T16:00",          // YYYY-MM-DD, optionally with time: "2025-08-07T16:00"
   heroTitle: "Una ruta hecha de canciones",
   heroSubtitle: "Cada una me recuerda a ti. Acompáñame hasta la cumbre.",
