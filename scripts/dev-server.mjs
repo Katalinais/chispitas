@@ -1,10 +1,12 @@
-// Local server to try the page WITH the Spotify token endpoint (no dependencies).
+// Local server: serves the page, the Spotify token endpoint and the ?edit=1 content editor
+// API (no dependencies).
 //   node --env-file=.env scripts/dev-server.mjs      → http://127.0.0.1:8765
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GET as spotifyToken } from "../api/spotify-token.js";
+import { parseStrings, patchStrings } from "./data-file.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = Number(process.env.PORT) || 8765;
@@ -14,11 +16,40 @@ const TYPES = {
   ".webp": "image/webp", ".gif": "image/gif", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".mp4": "video/mp4",
   ".woff2": "font/woff2", ".ico": "image/x-icon",
 };
+const DATA = path.join(ROOT, "js", "data.js");
+
+// Local-only content editor (?edit=1): read every text field of data.js, or save edits back
+async function content(req, res) {
+  const send = (code, body) => res.writeHead(code, { "content-type": "application/json", "cache-control": "no-store" }).end(JSON.stringify(body));
+  // Custom header forces a CORS preflight, which this server never answers: other sites can't post here
+  if (req.headers["x-editor"] !== "1") return send(403, { error: "forbidden" });
+  try {
+    if (req.method === "GET") {
+      const src = fs.readFileSync(DATA, "utf8");
+      return send(200, { fields: parseStrings(src).map(({ path: p, value }) => ({ path: p, value })) });
+    }
+    if (req.method === "POST") {
+      let body = "";
+      for await (const chunk of req) { body += chunk; if (body.length > 2e6) return send(413, { error: "too large" }); }
+      const { changes } = JSON.parse(body);
+      if (!Array.isArray(changes)) return send(400, { error: "changes must be an array" });
+      const src = fs.readFileSync(DATA, "utf8");
+      fs.writeFileSync(DATA, patchStrings(src, changes));
+      console.log(`Saved ${changes.length} field(s) to js/data.js`);
+      return send(200, { saved: changes.length });
+    }
+    return send(405, { error: "method not allowed" });
+  } catch (e) {
+    return send(400, { error: e.message });
+  }
+}
+
 // Never serve secrets or server-side code
 const BLOCKED = /(^|[\\/])(\.env|\.git|api|scripts|animation)([\\/]|$)/;
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
+  if (url.pathname === "/api/content") return content(req, res);
   if (url.pathname === "/api/spotify-token") {
     const r = await spotifyToken(new Request(url));
     res.writeHead(r.status, Object.fromEntries(r.headers)).end(await r.text());

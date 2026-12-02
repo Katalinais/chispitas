@@ -17,8 +17,10 @@ js/route.js       ← trail, camps, altimeter, weather, passport
 js/extras.js      ← campfire, constellation, little spiders, webs, map, trivia, "why the 4th?"
 js/summit.js      ← summit, the question, celebration, letters, bucket list, ticket
 js/main.js        ← saved state, utilities, modals, backpack, hero, boot
+js/editor.js      ← local-only text editor panel (?edit=1)
+js/gate.js        ← entry padlock: she types our date to get in
 api/spotify-token.js   ← Vercel Function that hands out short-lived Spotify tokens
-scripts/               ← local dev server, Spotify auth helper, phrases importer
+scripts/               ← local dev server (+ ?edit=1 editor API), Spotify auth helper, phrases importer
 animation/why_four.py  ← renders the "¿Por qué el 4?" animation (img/why-four.mp4)
 phrases.txt            ← one favorite line per camp
 audio/  img/           ← optional mp3s, covers and photos
@@ -43,6 +45,23 @@ Everything in `[BRACKETS]` is a placeholder. **An empty list (`[]`) hides its se
 | `TICKET` | Pass for the first adventure: destination, date, what it includes. |
 | `TRIVIA` | Optional questions; `correct` is the **0-based** index of the right option. |
 | `SPIDER_NOTES` | 5 short notes for the hidden little spiders. |
+
+### Entry gate
+
+Before anything else she sees a padlock asking for our date: `gateCode: "0412"` (DD/MM) in `CONFIG`,
+with an optional `gateHint`. Once opened, her browser remembers it; `?reset=1` asks again, and
+`gateCode: ""` turns it off. It's part of the experience, not real security: the code is visible in the
+page source. The local editor (`?edit=1`) skips it.
+
+### Editing texts from the page (local only)
+
+With the dev server running (`npm run dev`), open <http://127.0.0.1:8765/?edit=1> and use the
+**✎ Editar textos** button. A side panel lists every editable text (messages, each camp's moment /
+why / favorite line, campfire, constellation, letters, bucket list, ticket, trivia, spider notes),
+flags what is still a `[placeholder]`, and **Guardar** writes the changes straight into `js/data.js`,
+keeping its comments and formatting. Commit and push afterwards to publish.
+
+The editor only exists on localhost: on Vercel there is no `/api/content`, so nothing can be edited there.
 
 ### Favorite lines
 
