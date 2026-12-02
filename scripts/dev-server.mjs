@@ -6,7 +6,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GET as spotifyToken } from "../api/spotify-token.js";
-import { parseStrings, patchStrings } from "./data-file.mjs";
+import { parseStrings, patchStrings } from "../api/_data-file.js";
+import { POST as login } from "../api/login.js";
+import middleware from "../middleware.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = Number(process.env.PORT) || 8765;
@@ -45,16 +47,28 @@ async function content(req, res) {
 }
 
 // Never serve secrets or server-side code
-const BLOCKED = /(^|[\\/])(\.env|\.git|api|scripts|animation)([\\/]|$)/;
+const BLOCKED = /(^|[\\/])(\.env|\.git|api|scripts|animation|middleware\.js)([\\/]|$)/;
+
+// Turn a Node request into a Web Request (what Vercel hands to middleware and functions)
+async function toRequest(req, url, withBody) {
+  let body;
+  if (withBody) { body = ""; for await (const c of req) body += c; }
+  return new Request(url, { method: req.method, headers: req.headers, body });
+}
+async function sendResponse(res, r) {
+  res.writeHead(r.status, Object.fromEntries(r.headers)).end(Buffer.from(await r.arrayBuffer()));
+}
 
 http.createServer(async (req, res) => {
-  const url = new URL(req.url, `http://${req.headers.host}`);
+  let url = new URL(req.url, `http://${req.headers.host}`);
+  // Same gate as on Vercel (active only when GATE_CODE and AUTH_SECRET are in .env)
+  const mw = await middleware(await toRequest(req, url, false));
+  if (mw.headers.get("x-middleware-rewrite")) url = new URL(mw.headers.get("x-middleware-rewrite"));
+  else if (!mw.headers.get("x-middleware-next")) return sendResponse(res, mw);
+
+  if (url.pathname === "/api/login" && req.method === "POST") return sendResponse(res, await login(await toRequest(req, url, true)));
   if (url.pathname === "/api/content") return content(req, res);
-  if (url.pathname === "/api/spotify-token") {
-    const r = await spotifyToken(new Request(url));
-    res.writeHead(r.status, Object.fromEntries(r.headers)).end(await r.text());
-    return;
-  }
+  if (url.pathname === "/api/spotify-token") return sendResponse(res, await spotifyToken(new Request(url)));
   const rel = path.normalize(decodeURIComponent(url.pathname)).replace(/^[\\/]+/, "");
   let file = path.join(ROOT, rel);
   if (!file.startsWith(ROOT) || BLOCKED.test(rel)) { res.writeHead(403).end(); return; }
@@ -66,4 +80,4 @@ http.createServer(async (req, res) => {
       "cache-control": "no-cache",
     }).end(data);
   });
-}).listen(PORT, "127.0.0.1", () => console.log(`Page with Spotify at http://127.0.0.1:${PORT}`));
+}).listen(PORT, "127.0.0.1", () => console.log(`Dev server at http://127.0.0.1:${PORT}`));

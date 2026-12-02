@@ -11,18 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <script>
-    // Entry gate: hide the page before first paint unless it was already unlocked (see js/gate.js).
-    // Skipped for the local editor (?edit=1 on localhost).
-    (function () {
-      var q = location.search, local = /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
-      var open = false;
-      try { open = localStorage.getItem("song-trail:unlocked") === "true"; } catch (e) {}
-      if (/[?&]reset=1/.test(q)) open = false;
-      if (local && /[?&]edit\b/.test(q)) open = true;
-      if (!open) document.documentElement.classList.add("gated");
-    })();
-  </script>
 </head>
 <body>
 
@@ -285,7 +273,6 @@
   <script src="js/extras.js"></script>
   <script src="js/summit.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/gate.js"></script>
   <script src="js/editor.js"></script>
 </body>
 </html>

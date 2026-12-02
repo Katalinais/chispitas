@@ -17,10 +17,14 @@ js/route.js       ← trail, camps, altimeter, weather, passport
 js/extras.js      ← campfire, constellation, little spiders, webs, map, trivia, "why the 4th?"
 js/summit.js      ← summit, the question, celebration, letters, bucket list, ticket
 js/main.js        ← saved state, utilities, modals, backpack, hero, boot
-js/editor.js      ← local-only text editor panel (?edit=1)
-js/gate.js        ← entry padlock: she types our date to get in
-api/spotify-token.js   ← Vercel Function that hands out short-lived Spotify tokens
-scripts/               ← local dev server (+ ?edit=1 editor API), Spotify auth helper, phrases importer
+js/editor.js      ← text editor panel (?edit=1): local file or GitHub commit when deployed
+middleware.js          ← entry gate: nothing is served without the signed session cookie
+gate.html              ← the padlock page shown to anyone not logged in
+api/login.js           ← checks the date code, sets the session cookie (with brute-force brake)
+api/content.js         ← editor API on Vercel: commits js/data.js edits to GitHub
+api/spotify-token.js   ← short-lived Spotify tokens (also behind the gate)
+api/_auth.js, api/_data-file.js ← shared helpers (not endpoints)
+scripts/               ← local dev server (emulates the gate + editor), Spotify auth, phrases importer
 animation/why_four.py  ← renders the "¿Por qué el 4?" animation (img/why-four.mp4)
 phrases.txt            ← one favorite line per camp
 audio/  img/           ← optional mp3s, covers and photos
@@ -46,22 +50,31 @@ Everything in `[BRACKETS]` is a placeholder. **An empty list (`[]`) hides its se
 | `TRIVIA` | Optional questions; `correct` is the **0-based** index of the right option. |
 | `SPIDER_NOTES` | 5 short notes for the hidden little spiders. |
 
-### Entry gate
+### Entry gate (real protection)
 
-Before anything else she sees a padlock asking for our date: `gateCode: "0412"` (DD/MM) in `CONFIG`,
-with an optional `gateHint`. Once opened, her browser remembers it; `?reset=1` asks again, and
-`gateCode: ""` turns it off. It's part of the experience, not real security: the code is visible in the
-page source. The local editor (`?edit=1`) skips it.
+`middleware.js` runs on Vercel before every request. Without a valid session cookie, page visits get
+the padlock (`gate.html`) and everything else — `data.js`, images, audio, the Spotify token — gets `401`.
+Typing our date (`GATE_CODE`, e.g. `0412`) calls `/api/login`, which sets an `HttpOnly`, signed cookie
+(HMAC with `AUTH_SECRET`) valid for ~13 months, so she isn't asked again on that device.
 
-### Editing texts from the page (local only)
+- The code lives only in environment variables, never in the page source.
+- Wrong codes wait ~0.8 s each and 5 misses lock that IP for 1 min (doubling up to 1 h). This counter
+  is per function instance, so for a hard limit add a **Vercel Firewall rate-limit rule** on `/api/login`.
+  A 4-digit code is still short: the brake is what makes guessing impractical.
+- Changing `AUTH_SECRET` logs every device out. Empty `GATE_CODE` or `AUTH_SECRET` turns the gate off.
+- The hint shown under the padlock is in `gate.html`.
 
-With the dev server running (`npm run dev`), open <http://127.0.0.1:8765/?edit=1> and use the
-**✎ Editar textos** button. A side panel lists every editable text (messages, each camp's moment /
-why / favorite line, campfire, constellation, letters, bucket list, ticket, trivia, spider notes),
-flags what is still a `[placeholder]`, and **Guardar** writes the changes straight into `js/data.js`,
-keeping its comments and formatting. Commit and push afterwards to publish.
+### Editing texts with `?edit=1`
 
-The editor only exists on localhost: on Vercel there is no `/api/content`, so nothing can be edited there.
+Add `?edit=1` to any page URL and tap **✎ Editar textos**. The side panel lists every editable text
+(messages, each camp's moment / why / favorite line, campfire, constellation, letters, bucket list,
+ticket, trivia, spider notes) and flags what is still a `[placeholder]`.
+
+- **Locally** (`npm run dev`): **Guardar** writes straight into `js/data.js`, keeping comments and format.
+- **On the deployed site** (e.g. from your phone): pass the gate, then the panel asks for
+  `EDITOR_PASSWORD` (remembered on that device). **Guardar** commits `js/data.js` to GitHub through
+  `api/content.js`, and Vercel redeploys in about a minute. Run `git pull` on your computer before
+  editing locally again.
 
 ### Favorite lines
 
@@ -143,13 +156,23 @@ everything else works offline.
 
 ## 4. Deploy on Vercel
 
-1. Push the repo to GitHub (**keep it private**: `data.js` holds personal texts and names).
-2. In Vercel: *Add New → Project* → import the repo. No build step is needed
-   (framework preset: *Other*, output directory: root).
-3. Add the three Spotify environment variables (section 2) and deploy.
+1. Push the repo to GitHub (**keep it private**) and import it in Vercel (*Add New → Project*,
+   framework preset *Other*, no build step). Deploys from Git are needed for the phone editor.
+2. *Project Settings → Environment Variables* (Production), same values as `.env`:
 
-`api/spotify-token.js` becomes `/api/spotify-token` automatically. `.vercelignore` keeps
-scripts, the animation source and `phrases.txt` out of the deployment.
+   | Variable | What |
+   |---|---|
+   | `GATE_CODE` | the date she types, e.g. `0412` |
+   | `AUTH_SECRET` | long random string (see `.env.example`) |
+   | `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN` | section 2 |
+   | `EDITOR_PASSWORD` | your password for `?edit=1` |
+   | `GITHUB_TOKEN` | fine-grained token, this repo only, *Contents: Read and write* |
+   | `GITHUB_REPO`, `GITHUB_BRANCH` | `Katalinais/chispitas`, `main` |
+
+3. Redeploy. Check: a private window on your domain must show the padlock, and
+   `https://your-domain/js/data.js` must answer `401`.
+
+`.vercelignore` keeps scripts, the animation source and `phrases.txt` out of the deployment.
 
 ---
 

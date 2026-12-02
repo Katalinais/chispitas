@@ -29,10 +29,6 @@ const CONFIG = {
   // the two shared letters slide together and merge into one → "A B C".
   initials: "LK + KJ",
   initialsCaption: "la K que nos une",   // small line under the merged initials ("" for none)
-  // Entry gate: she types this code (DDMM) to open the page. "" disables the gate.
-  // Not real security — anyone reading the page source can see it. It's part of the experience.
-  gateCode: "0412",
-  gateHint: "Pista: el día de hoy · DD / MM",
   // "Why the 4th?" animation (made by animation/why_four.py). Use "" to hide it.
   // Shown as the last stop before the summit.
   fourAnimation: "img/why-four.mp4",

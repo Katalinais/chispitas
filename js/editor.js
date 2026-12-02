@@ -1,16 +1,17 @@
 /* =====================================================================
-   editor.js — local content editor. Open the page with ?edit=1 on the
-   local dev server (npm run dev) to edit every text of js/data.js from a
-   side panel. "Guardar" writes the changes straight into js/data.js.
-   It never activates on the deployed site (no /api/content there and
-   only localhost hostnames are allowed). The UI is in Spanish (for the author).
+   editor.js — content editor panel. Open any page with ?edit=1.
+   - Local (npm run dev): "Guardar" writes straight into js/data.js.
+   - Deployed (Vercel, e.g. from a phone): asks for the editor password
+     (EDITOR_PASSWORD), then each save is committed to GitHub and Vercel
+     redeploys in about a minute (see api/content.js).
+   The UI is in Spanish (for the author).
    ===================================================================== */
 (() => {
-  const LOCAL = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
-  if (!LOCAL || !new URLSearchParams(location.search).has("edit")) return;
+  if (!new URLSearchParams(location.search).has("edit")) return;
 
   const API = "/api/content";
-  const HEADERS = { "x-editor": "1" };
+  const KEY_STORE = "editor-key"; // the editor password, remembered on this device
+  const headers = () => ({ "x-editor": "1", "x-editor-key": localStorage.getItem(KEY_STORE) || "" });
   const KEEP = "editor-state"; // sessionStorage: scroll + open sections across the reload after saving
 
   /* Which fields to show, with Spanish labels. Paths/URLs/timings are left out on purpose. */
@@ -20,7 +21,6 @@
     finalMessage: "Mensaje final (antes de la pregunta)", finalQuestion: "La pregunta", yesMessage: "Mensaje después del sí",
     thinkMessage: "Mensaje de “necesito pensarlo”", spiderSecretMessage: "Mensaje secreto de las arañitas",
     initials: "Iniciales en el corazón", initialsCaption: "Frase debajo de las iniciales", fourText: "Texto de “¿Por qué el 4?”",
-    gateCode: "Clave de entrada (4 dígitos, DDMM)", gateHint: "Pista de la clave",
   };
   const SONG_LABELS = { moment: "Cuándo / qué estaba pasando", why: "Por qué me recuerda a ti", favoriteLine: "Frase favorita" };
   const BONUS_LABELS = { title: "Canción", artist: "Artista", ...SONG_LABELS };
@@ -168,9 +168,18 @@
     saveBtn.disabled = true;
     status.textContent = "Guardando…";
     try {
-      const r = await fetch(API, { method: "POST", headers: { ...HEADERS, "content-type": "application/json" }, body: JSON.stringify({ changes }) });
+      const r = await fetch(API, { method: "POST", headers: { ...headers(), "content-type": "application/json" }, body: JSON.stringify({ changes }) });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || r.status);
+      if (d.live === false) {
+        // Deployed: committed to GitHub, the site updates after Vercel redeploys
+        changed.forEach((v, k) => original.set(k, v));
+        body.querySelectorAll(".ed-field.dirty").forEach((f) => f.classList.remove("dirty"));
+        changed.clear();
+        refreshFooter();
+        status.textContent = "Guardado ✓ La página se actualiza en ~1 minuto";
+        return;
+      }
       const openIds = Array.from(body.querySelectorAll("details[open]"), (d) => d.dataset.id);
       sessionStorage.setItem(KEEP, JSON.stringify({ y: window.scrollY, open: openIds, panel: true, bodyY: body.scrollTop }));
       changed.clear();
@@ -192,10 +201,34 @@
   });
   window.addEventListener("beforeunload", (e) => { if (changed.size) { e.preventDefault(); e.returnValue = ""; } });
 
-  /* ---------- Load ---------- */
-  fetch(API, { headers: HEADERS, cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
-    .then(({ fields }) => {
+  /* ---------- Load (asks for the editor password when the server requires it) ---------- */
+  function askPassword(wrong) {
+    body.innerHTML = `<form class="ed-login">
+        <p class="ed-msg">${wrong ? "Esa no es la contraseña del editor." : "Escribe la contraseña del editor."}</p>
+        <input type="password" class="ed-search" autocomplete="current-password" placeholder="Contraseña del editor">
+        <button class="ed-save" type="submit">Entrar</button>
+      </form>`;
+    const f = body.querySelector("form");
+    f.querySelector("input").focus();
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      localStorage.setItem(KEY_STORE, f.querySelector("input").value);
+      body.innerHTML = `<p class="ed-msg">Cargando…</p>`;
+      load();
+    });
+  }
+
+  function load() {
+  fetch(API, { headers: headers(), cache: "no-store" })
+    .then(async (r) => {
+      if (r.status === 401) { const had = !!localStorage.getItem(KEY_STORE); localStorage.removeItem(KEY_STORE); open(true); askPassword(had); return null; }
+      if (r.status === 503) throw new Error("not-configured");
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    })
+    .then((data) => {
+      if (!data) return;
+      const { fields } = data;
       fields.forEach((f) => original.set(key(f.path), f.value));
       render(fields);
       const kept = JSON.parse(sessionStorage.getItem(KEEP) || "null");
@@ -208,7 +241,11 @@
         setTimeout(() => { if (!changed.size) status.textContent = ""; }, 2500);
       }
     })
-    .catch(() => {
-      body.innerHTML = `<p class="ed-msg">El editor necesita el servidor local: corre <code>npm run dev</code> y abre <code>http://127.0.0.1:8765/?edit=1</code>.</p>`;
+    .catch((e) => {
+      body.innerHTML = e.message === "not-configured"
+        ? `<p class="ed-msg">El editor no está configurado en este sitio: faltan EDITOR_PASSWORD, GITHUB_TOKEN o GITHUB_REPO en Vercel.</p>`
+        : `<p class="ed-msg">No pude cargar los textos. En tu computador corre <code>npm run dev</code> y abre <code>http://127.0.0.1:8765/?edit=1</code>.</p>`;
     });
+  }
+  load();
 })();
