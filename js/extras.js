@@ -81,6 +81,30 @@ const Extras = (() => {
     return pts;
   }
 
+  /* "LK + KJ": if the inner letters match, render each letter on its own so they can merge */
+  function initialsHtml(raw, caption) {
+    const m = String(raw).match(/^\s*(\S)(\S)\s*\+\s*(\S)(\S)\s*$/u);
+    const cap = U.has(caption) ? `<p class="sky-caption">${U.esc(caption)}</p>` : "";
+    if (!m || m[2].toLowerCase() !== m[3].toLowerCase()) {
+      return `<p class="sky-initials" aria-hidden="true">${U.esc(raw)}</p>${cap}`;
+    }
+    const [, a, k1, k2, b] = m.map(U.esc);
+    return `<p class="sky-initials merge" aria-label="${a}${k1}${b}">
+        <span class="ini ini-a">${a}</span><span class="ini ini-k1">${k1}</span><span class="ini ini-plus">+</span><span class="ini ini-k2">${k2}</span><span class="ini ini-b">${b}</span>
+      </p>${cap}`;
+  }
+
+  /* Slide each half so both shared letters meet in the middle (measured, so any font works) */
+  function measureMerge(box) {
+    const p = box.querySelector(".sky-initials.merge");
+    if (!p) return;
+    p.querySelectorAll(".ini").forEach((s) => s.style.removeProperty("--dx"));
+    const cx = (sel) => { const r = p.querySelector(sel).getBoundingClientRect(); return r.left + r.width / 2; };
+    const c1 = cx(".ini-k1"), c2 = cx(".ini-k2"), mid = (c1 + c2) / 2;
+    ["a", "k1"].forEach((k) => p.querySelector(`.ini-${k}`).style.setProperty("--dx", `${mid - c1}px`));
+    ["k2", "b"].forEach((k) => p.querySelector(`.ini-${k}`).style.setProperty("--dx", `${mid - c2}px`));
+  }
+
   function constellation() {
     const el = U.$("#constellation");
     if (!el) return;
@@ -104,7 +128,7 @@ const Extras = (() => {
           <polyline id="heart-line" points="${poly}" pathLength="100"/>
         </svg>
         ${pts.map((p, i) => `<button class="star ${touched.has(i) ? "lit" : ""}" type="button" style="left:${p[0]}%;top:${p[1]}%;--d:${(i * 0.37).toFixed(2)}s" data-i="${i}" aria-label="Estrella ${i + 1}: ${U.esc(mem[i].title)}"><span></span></button>`).join("")}
-        ${U.has(CONFIG.initials) ? `<p class="sky-initials" aria-hidden="true">${U.esc(CONFIG.initials)}</p>` : ""}
+        ${U.has(CONFIG.initials) ? initialsHtml(CONFIG.initials, CONFIG.initialsCaption) : ""}
       </div>
       <p class="sky-count" aria-live="polite"><span id="sky-n">${touched.size}</span> / ${mem.length} recuerdos</p>
       <div class="memory-card" id="memory-card" aria-live="polite" hidden></div>
@@ -115,7 +139,12 @@ const Extras = (() => {
 
     const card = el.querySelector("#memory-card");
     function finish(animate) {
-      el.querySelector("#sky-box").classList.add("complete", animate ? "animate" : "instant");
+      const box = el.querySelector("#sky-box");
+      measureMerge(box);
+      box.classList.add("complete", animate ? "animate" : "instant");
+      // Re-measure once the handwriting font is ready and on resize
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => measureMerge(box));
+      window.addEventListener("resize", () => measureMerge(box));
       el.querySelector("#sky-done").hidden = false;
       setTimeout(() => Route.layout(), 50);
     }

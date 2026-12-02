@@ -25,8 +25,10 @@ const CONFIG = {
   yesSongStartSeconds: 0,
   // Secret message shown after finding the 5 little spiders.
   spiderSecretMessage: "[Mensaje secreto: encontraste todas las arañitas. Tu sentido arácnido es real.]",
-  // Initials for the constellation (decorative, under the heart).
-  initials: "[A] + [B]",
+  // Initials inside the constellation heart. "AB + BC" (shared middle letter) animates:
+  // the two shared letters slide together and merge into one → "A B C".
+  initials: "LK + KJ",
+  initialsCaption: "la K que nos une",   // small line under the merged initials ("" for none)
   // "Why the 4th?" animation (made by animation/why_four.py). Use "" to hide it.
   // Shown as the last stop before the summit.
   fourAnimation: "img/why-four.mp4",
