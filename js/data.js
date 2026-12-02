@@ -65,7 +65,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/0WEJDHCsiJyzyiJfHFGf63",
     favoriteLine: "Dicen que es amor, yo no sé en verdad, pero presentí que ibas a llegar",
     lineTimes: [[104.23, 0], [109.88, 9]], // [line start (s), index of its first word]
-    why: "Justo eso, no sabía qué era lo que me pasaba contigo, pero presentía que te llevaba esperando toda mi vida.",
+    why: "Al principio no sabía exactamente qué era lo que estaba sintiendo, ni cómo explicar todo lo que empezabas a despertar en mí. Pero había algo que sí tenía claro, sentía que llevaba toda mi vida esperándote. Como si, de alguna manera, una parte de mí ya supiera que tarde o temprano ibas a llegar a mi vida",
     photo: ""
   },
   // ---- Camp 2 ---- (line plays 0:12.35–0:22.73, synced with lyrics)
@@ -80,7 +80,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/0vHHaHdM35DqIXhrptjjvn",
     favoriteLine: "Por el miedo a delatarme yo soy mi propio enemigo, todavía no sé que batallas deba emprender",
     lineTimes: [[12.35, 0], [14.98, 5], [17.52, 10], [20.52, 15]], // [line start (s), index of its first word]
-    why: "En ese momento de confusión donde no sabía si decirte o no, justo sentía que por ese miedo a delatarme contigo yo era mi propia enemiga.",
+    why: "En ese momento en el que no sabía si decirte lo que sentía o seguir guardándomelo, tenía miedo de delatarme. Quería que supieras lo que pasaba por mi cabeza, pero al mismo tiempo me daba miedo hacerlo.",
     photo: ""
   },
   // ---- Camp 3 ---- (line plays 0:49.58–1:11.05, synced with lyrics)
@@ -95,7 +95,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/2GNR6Cxg2oZP6W3rwxgAoD",
     favoriteLine: "Que bailemos Que lo peor que puede pasar es que nos gustemos Que a lo mejor de alguna otra vida nos conocemos Ay, qué suerte la mía que hoy te volví a encontrar en este lugar",
     lineTimes: [[49.58, 0], [52.65, 2], [58.13, 12], [63.37, 22], [68.17, 33]], // [line start (s), index of its first word]
-    why: "¿Y si nos conocíamos de otra vida? No tenía sentido que sintiera esa conexión contigo. Qué suerte la mía que, después de casi un año, tuve la suerte de volver a encontrarte.",
+    why: "¿Y si nos conocíamos de otra vida? No tenía sentido que sintiera esa conexión contigo. Y qué suerte la mía que, después de casi un año, la vida nos volviera a poner en el mismo lugar. Porque cuando las cosas buenas tienen que pasar simplemente pasan.",
     photo: ""
   },
   // ---- Camp 4 ---- (line plays 0:18.52–0:32.68, synced with lyrics)  · note: whole song
@@ -110,7 +110,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/5xSt1wxZobFcLzHrFakv6z",
     favoriteLine: "Vamos a escribir nuestras iniciales juntas, eh La verdad que tú me gustas en invierno y en verano y Si te hago la pregunta El horóscopo dice que somos compatibles",
     lineTimes: [[18.52, 0], [22.49, 7], [24.93, 13], [27.25, 19], [28.94, 24]], // [line start (s), index of its first word]
-    why: "Desde nuestras primeras conversaciones por WhatsApp revisé que fuésemos compatibles, porque al parecer para mí era muy importante ser compatible con mi amiga. Apenas me dijiste tu signo salí corriendo a revisar si éramos compatibles, y lo mejor de todo fue que el horóscopo dijo que sí.",
+    why: "Desde nuestras primeras conversaciones por WhatsApp, al parecer para mí era muy importante saber si éramos compatibles, porque obviamente, había que asegurarse de que mi amiga y yo tuviéramos futuro. Apenas me dijiste tu signo, salí corriendo a buscar si éramos compatibles. Y lo mejor de todo es que el horóscopo dijo que sí.",
     photo: ""
   },
   // ---- Camp 5 ---- (line plays 0:09.74–0:28.46, synced with lyrics)  · note: really the whole song
@@ -125,7 +125,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/47NKHRXdFtaNck3j2HIO9q",
     favoriteLine: "Cuando te vi senti aalgo raro por dentro, una mezcla de miedo con locura y tu mirada me juró que si re pierdo habré perdido la más grande fortuna",
     lineTimes: [[9.74, 0], [14.82, 8], [19.11, 14], [24.16, 23]], // [line start (s), index of its first word]
-    why: "Realmente esta canción entera me hace pensar en ti, porque tal como lo dice la frase, fue lo que sentí desde que te vi. Supe desde hace muchísimo tiempo que si yo te dejaba ir estaría cometiendo un grave error, pero lo más importante es que si algo quise desde que empezamos a hablar fue aprender a quererte, quererte como tú quieres que te quieran.",
+    why: "Realmente esta canción entera me hace pensar en ti, porque tal como lo dice la frase, fue lo que sentí desde que te vi. Supe desde hace muchísimo tiempo que si yo te dejaba ir estaría cometiendo un grave error. Pero, sobre todo, si hubo algo que quise desde que empezamos a hablar, fue aprender a quererte. Aprender a hacerlo bien, a conocerte cada vez más y a quererte de la manera en que a ti te gusta y mereces que te quieran",
     photo: ""
   },
   // ---- Camp 6 ---- (line plays 0:46.09–0:57.88, synced with lyrics)
@@ -140,7 +140,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/0uWGpqzemYAUegQ4QgIRLk",
     favoriteLine: "Me encanta esa manera en ti, me gusta tanto que puedo quedarme a hablar sobre ti para siempre",
     lineTimes: [[46.09, 0], [52.22, 6]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Desde que empecé a conocerte, me deslumbraste con tu personalidad. Había tantas cosas que me encantaban de ti que sentía que nunca iba a cansarme de descubrirte. Y hoy me sigue gustando tanto tu manera de ser, tu forma de ver el mundo y cada pequeño detalle que te hace ser tú, que puedo quedarme hablando de lo increíble que eres durante horas.",
     photo: ""
   },
   // ---- Camp 7 ---- (line plays 1:35.93–1:47.03, synced with lyrics)  · note: not sure
@@ -170,7 +170,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/19AkLxXcglb4NXjjJ5ynB3",
     favoriteLine: "Yo estaba en la vida cuadrando mis cosas pa estar lista para ti",
     lineTimes: [[81.23, 0]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Cuando empezó todo esto, sentía que justo estaba en ese momento de mi vida en el que había logrado organizar mis cosas y estaba preparada para ti. Y, aunque en parte era cierto, porque ya sabemos que la suerte es una combinación entre preparación y oportunidad, también había algo que no había entendido y era que no estaba tan lista como creía. Me di cuenta de que todavía tenía muchas cosas por mejorar, mucho por aprender y que quizás aún no estaba a la altura de todo lo bonito que mereces. Pero, si había algo que tenía clarísimo, eran las ganas inmensas que tenía de intentarlo contigo",
     photo: ""
   },
   // ---- Camp 9 ---- (line plays 0:30.29–0:57.59, synced with lyrics)
@@ -185,7 +185,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/5qJvGe9BEcBRV4YD57rZnh",
     favoriteLine: "Gracias al cielo que entre tanta gente tú desde lejos me dijiste vente y decidimos ir contracorriente hacia el mismo lugar. Algo en mi supo que llegue lo sentí cuando te encontré, supe que tu eras mi casa porque no es donde sino quién te abraza",
     lineTimes: [[30.29, 0], [33.68, 7], [37.2, 13], [43.99, 21], [47.46, 27], [51.54, 32], [54.29, 38]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Sí, gracias al cielo que, entre tanta gente que hay en el mundo, me elegiste a mí. Que, de alguna manera, decidimos caminar en la misma dirección y apostar por lo que estaba empezando a nacer entre nosotras. Me encanta la seguridad que me das, la tranquilidad que siento cuando estoy contigo y esa sensación tan bonita de saber que, sin importar dónde estemos, contigo siempre encuentro un lugar al que pertenecer.",
     photo: ""
   },
   // ---- Camp 10 ---- (line plays 1:42.17–1:48.53, synced with lyrics)  · note: whole song
@@ -200,7 +200,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/2Yr4uOmBLMepYXQbhOVNTO",
     favoriteLine: "Gritemosle al tiempo que pare, soltate, enojate, retame y si un día te hago mal si debes soltame",
     lineTimes: [[102.17, 0], [104.54, 5], [105.86, 8]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Esta canción entera es para ti, pero hay algo que tengo clarísimo, mi amor, y es que si algún día dejo de hacerte bien, quiero que tengas la libertad de soltarme. Mi amor por ti es muchísimo más grande que cualquier capricho de querer tenerte a mi lado. Así que enójate conmigo, rétame, dime cuando me equivoque y nunca sientas que tienes que guardarte algo para no hacerme sentir mal. Quiero que podamos hablar incluso de las cosas difíciles y aprender de ellas. Pero si algún día, después de intentarlo, sientes que estar conmigo te hace más daño que bien, suéltame. Porque, por encima de mis ganas inmensas de estar contigo, siempre va a estar mi deseo de verte bien y feliz.",
     photo: ""
   },
   // ---- Camp 11 ---- (line plays 2:29.46–2:37.08, synced with lyrics)
@@ -215,7 +215,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/29CqIhaoPStcIs4mk7T0lv",
     favoriteLine: "Fue tan fácil para ti enamorarme con tu corazón",
     lineTimes: [[149.46, 0], [151.65, 5]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Al final, fue increíblemente fácil enamorarme de tu corazón. De tu manera de actuar ante las cosas, de los sentimientos que te mueven, de lo sensible que eres, de lo mucho que te importa todo y hasta de lo irritable que puedes llegar a ser. Me enamoré de esa forma tan tuya de sentir las cosas y de cada pequeño detalle que te hace ser tú.",
     photo: ""
   },
   // ---- Camp 12 ---- (line plays 0:43.86–0:51.23, synced with lyrics)  · note: whole song
@@ -230,7 +230,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/3b1IQflSLrgzYQPGFzI9cl",
     favoriteLine: "Es por ti que late mi corazón",
     lineTimes: [[43.86, 0], [47.55, 3]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "No hay mucho que explicar. Desde que llegaste a mi vida, te has convertido en una de mis razones favoritas para sonreír, en esa persona que hace que mi corazón se emocione hasta con las cosas más pequeñas.",
     photo: ""
   },
   // ---- Camp 13 ---- (line plays 1:13.46–1:35.74, synced with lyrics)  · note: whole song
@@ -498,7 +498,7 @@ const CONSTELLATION = [
   { title: "Picnic", text: "Aunque terminaste incluyendo a Mafe a nuestro plan, ese día me di cuenta que quería escucharte siempre, que contigo no me iba a aburrir jamás." },
   { title: "Las Flores", text: "Ese inolvidable día, fui a despedirme de ti y salí con flores y eso que eras tú la que se iba, yo ya estaba feliz de haber compartido un rato contigo y remataste lo feliz que estaba regalándome esas flores" },
   { title: "Overcooked", text: "Me acuerdo de esas primeras salidas y lo feliz que yo estaba, quería conocerte más y más, siempre que nos veíamos quedaba con más ganas de ti. No me importaba que me la montaras por lo mala que era jugando, cuando no era precisamente yo la que entre más tarde se hacía peor jugaba" },
-  { title: "La piña colada", text: "Todo lo que debo agradecerle a esa piña colada, a la desmedida locura que manejaba ese día y a mi enorme valentía con la que ese día te dije: antes o después de ti? " },
+  { title: "La piña colada", text: "Todo lo que debo agradecerle a esa piña colada, a la desmedida locura que manejaba ese día y a mi enorme valentía con la que te dije: antes o después de ti? " },
   { title: "El cine", text: "Como olvidar ese día de cine, la película no me dio miedo porque solo me la pasé pensando en como agarrarte la mano, estaba absolutamente nerviosa, no podía pensar con claridad." },
   { title: "Legos", text: "Me hace muy feliz remontarme solo unas tardes atrás, porque me recuerda como de a pocos hemos ido construyendo esto tan lindo, esa tarde se sintió como si todo encajara a la perfección." },
 ];
