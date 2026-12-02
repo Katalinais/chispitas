@@ -305,7 +305,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/2jS4metN4Sfsp4DCjo17IB",
     favoriteLine: "Tengo ganas, tengo tiempo y mil canciones que cantarte, tengo historias, tengo cosas que contarte, más hoy tengo tu llegada y mi mano voy a darte",
     lineTimes: [[0.34, 0], [2.4, 2], [7.23, 9], [12.11, 15]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Tengo ganas de construir algo bonito contigo, de hacer que esto funcione y de seguir descubriendo cada día un poquito más de ti. Tengo mil historias que contarte, tantas cosas que quiero compartir contigo y muchas canciones que todavía quiero dedicarte. Pero lo más importante es que hoy te tengo a ti. Llegaste a mi vida y, desde entonces, no he dejado de pensar en todo lo que quiero compartir contigo. Hoy quiero darte mi mano, caminar a tu lado y descubrir hasta dónde podemos llegar juntas. Porque tengo ganas, tengo tiempo y, sobre todo, tengo a alguien con quien quiero compartirlo todo: tú.",
     photo: ""
   },
   // ---- Camp 18 ---- (line plays 3:01.77–3:20.25, synced with lyrics)  · note: whole song
@@ -320,7 +320,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/273QnyCvJB65rScHJ1nPZb",
     favoriteLine: "Nothing that i wouln't do, go to the ends of the earth for you to make you feel my love",
     lineTimes: [[181.77, 0], [187.81, 5], [193.98, 14]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Realmente, más importante que todo el amor que siento por ti, es que tú puedas sentirlo también. Quiero aprender a quererte como te gusta que te quieran, entender tus formas de recibir amor y encontrar siempre la manera de hacerte saber lo importante que eres para mí. Quiero estar para ti, acompañarte, cuidarte y hacer todo lo que esté a mi alcance para verte feliz. No quiero que tengas que conformarte con escuchar que te amo; quiero demostrártelo tantas veces y de tantas maneras que nunca tengas que dudarlo. Te aseguro que esa será siempre una de mis prioridades.",
     photo: ""
   },
   // ---- Camp 19 ---- (line plays 0:57.15–1:13.04, synced with lyrics)
@@ -333,9 +333,9 @@ const SONGS = [
     audio: "", startSeconds: 57.15, endSeconds: 73.04,
     deezer: "https://www.deezer.com/track/3997549851",
     spotify: "https://open.spotify.com/track/2Fd7PA5quhm73Aw7H3FwwN",
-    favoriteLine: "Si me preguntan que me gusta más de ti no me decido, creo que fue la adicción de tus besos, fue la razón de mi deorden fueron tantas horas pero nunca olvidé lo lindo que fue la primera vez",
+    favoriteLine: "Si me preguntan que me gusta más de ti no me decido, creo que fue la adicción de tus besos, fue la razón de mi desorden fueron tantas horas pero nunca olvidé lo lindo que fue la primera vez",
     lineTimes: [[57.15, 0], [61.3, 12], [64.11, 20], [66.25, 26], [70.6, 32]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Si me preguntan qué es lo que más me gusta de ti, realmente no sabría qué responder. Creo que no podría decidirme por una sola cosa, porque me gusta absolutamente todo de ti. Pero jamás voy a olvidar la primera vez que te besé, los nervios que tenía y esa sensación de que el corazón se me iba a salir del pecho. Definitivamente, es uno de mis recuerdos favoritos contigo.",
     photo: ""
   },
   // ---- Camp 20 ---- (line plays 1:10.22–1:25.30, synced with lyrics)  · note: whole song
@@ -350,7 +350,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/4eA0BFHcxY2C6O1MORav8w",
     favoriteLine: "Le pido a Dios que mis ojos te preste pa que te vea cuando despierte y quizas la cama me sirva de testigo pa que te explique lo que se siente dormir contigo",
     lineTimes: [[70.22, 0], [72.72, 9], [76.08, 15], [80.88, 23]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Le pediría a Dios que por un ratito te prestara mis ojos, para que pudieras verte como yo te veo. Para que entendieras lo hermosa que eres cuando despiertas, cuando apenas estás empezando el día, cuando te estás quedando dormida y en absolutamente todos los momentos que compartimos. Ojalá pudieras sentir, aunque fuera por un instante, todo lo que me haces sentir cuando te miro. ",
     photo: ""
   },
   // ---- Camp 21 ---- (line plays 1:05.28–1:32.70, synced with lyrics)
@@ -440,7 +440,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/2t4RCWbICUqhPKVQeA7VPq",
     favoriteLine: "Nothing could ever compare a kiss, a touch, a song that made me cry and all the drugs I've done, they never got me higher than the first time we met, there's Nothing like the first time we met",
     lineTimes: [[48.66, 0], [52.21, 4], [55.73, 14], [59.63, 25], [62.56, 31]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "No importa cuántas cosas bonitas haya vivido, cuántos momentos especiales haya tenido o cuántas canciones me hayan hecho sentir algo, nada se compara con lo que sentí la primera vez que te vi. Hay algo de ese primer encuentro que nunca voy a poder explicar del todo, pero que recuerdo con muchísimo cariño.Y ahora que miro hacia atrás, no puedo evitar sonreír al pensar que todo empezó ese día.",
     photo: ""
   }
 ];
