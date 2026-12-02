@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1a1530">
+  <title>La ruta de nuestras canciones</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛰️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Reusable SVG symbols (all original drawings) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-spider" viewBox="0 0 40 40">
+        <g stroke="#1a1530" stroke-width="2.2" stroke-linecap="round" fill="none">
+          <path d="M14 18 L5 12 L2 16"/><path d="M14 21 L4 20 L1 25"/><path d="M15 24 L6 28 L4 34"/><path d="M16 26 L11 33 L11 38"/>
+          <path d="M26 18 L35 12 L38 16"/><path d="M26 21 L36 20 L39 25"/><path d="M25 24 L34 28 L36 34"/><path d="M24 26 L29 33 L29 38"/>
+        </g>
+        <ellipse cx="20" cy="24" rx="7.5" ry="8.5" fill="#d7263d"/>
+        <circle cx="20" cy="14" r="6" fill="#d7263d"/>
+        <path d="M14.5 13 Q20 9 25.5 13" stroke="#1f4e9c" stroke-width="1.6" fill="none"/>
+        <ellipse cx="17.6" cy="14.4" rx="1.9" ry="2.3" fill="#fff"/>
+        <ellipse cx="22.4" cy="14.4" rx="1.9" ry="2.3" fill="#fff"/>
+        <circle cx="17.8" cy="14.8" r=".9" fill="#1a1530"/><circle cx="22.2" cy="14.8" r=".9" fill="#1a1530"/>
+        <path d="M18 18.4 Q20 19.8 22 18.4" stroke="#1a1530" stroke-width="1" fill="none" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-web" viewBox="0 0 100 100">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <path d="M50 50 L50 2 M50 50 L84 16 M50 50 L98 50 M50 50 L84 84 M50 50 L50 98 M50 50 L16 84 M50 50 L2 50 M50 50 L16 16"/>
+          <path d="M50 38 Q58 42 58.5 41.5 Q62 50 62 50 Q58 58 58.5 58.5 Q50 62 50 62 Q42 58 41.5 58.5 Q38 50 38 50 Q42 42 41.5 41.5 Q50 38 50 38Z"/>
+          <path d="M50 24 Q61 32 68 32 Q70 43 76 50 Q70 57 68 68 Q57 70 50 76 Q43 70 32 68 Q30 57 24 50 Q30 43 32 32 Q43 30 50 24Z"/>
+          <path d="M50 10 Q66 22 78 22 Q80 38 90 50 Q80 62 78 78 Q62 80 50 90 Q38 80 22 78 Q20 62 10 50 Q20 38 22 22 Q38 20 50 10Z"/>
+        </g>
+      </symbol>
+      <symbol id="i-backpack" viewBox="0 0 64 64">
+        <path d="M22 14 Q22 6 32 6 Q42 6 42 14" fill="none" stroke="#f7d08a" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="12" y="13" width="40" height="45" rx="12" fill="#7b4bb3"/>
+        <rect x="12" y="13" width="40" height="18" rx="12" fill="#b48be8"/>
+        <rect x="18" y="36" width="28" height="16" rx="5" fill="#2d2250"/>
+        <rect x="29" y="27" width="6" height="8" rx="2" fill="#f2a65a"/>
+        <path d="M24 44 h16" stroke="#f2a65a" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="45" cy="21" r="3" fill="#d7263d"/>
+      </symbol>
+      <symbol id="i-pine" viewBox="0 0 40 80">
+        <path d="M20 0 L34 26 H26 L38 48 H28 L40 70 H0 L12 48 H2 L14 26 H6Z" fill="currentColor"/>
+        <rect x="17" y="70" width="6" height="10" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-bat" viewBox="0 0 60 30">
+        <path d="M30 10 Q27 4 25 9 Q18 2 2 8 Q10 12 9 20 Q15 15 21 20 Q24 15 30 22 Q36 15 39 20 Q45 15 51 20 Q50 12 58 8 Q42 2 35 9 Q33 4 30 10Z" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#route">Saltar a la ruta</a>
+
+  <!-- Fixed atmosphere (fog, stars and snow) that changes while climbing -->
+  <div id="atmo" aria-hidden="true">
+    <div class="atmo-stars"></div>
+    <div class="atmo-fog"><span></span><span></span></div>
+    <canvas id="snow"></canvas>
+  </div>
+
+  <!-- ====================== BASE CAMP ====================== -->
+  <header class="hero" id="base">
+    <div class="hero-sky" aria-hidden="true">
+      <div class="hero-stars"></div>
+      <div class="hero-sun"></div>
+      <svg class="bat bat-1"><use href="#i-bat"/></svg>
+      <svg class="bat bat-2"><use href="#i-bat"/></svg>
+    </div>
+    <div class="hero-mountains" aria-hidden="true">
+      <svg class="layer layer-1" data-depth="0.15" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice"><path d="M0 400 L0 230 L120 150 L230 220 L380 80 L520 210 L640 120 L790 230 L930 90 L1060 190 L1200 130 L1200 400Z" fill="#8a5a8f"/><path d="M380 80 L410 108 L392 104 L372 118 L355 104Z M930 90 L962 120 L944 114 L926 128 L908 114Z" fill="#f5e6f0" opacity=".8"/></svg>
+      <svg class="layer layer-2" data-depth="0.3" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice"><path d="M0 400 L0 270 L160 180 L300 260 L460 160 L600 250 L760 170 L900 260 L1040 190 L1200 250 L1200 400Z" fill="#5e3e7d"/></svg>
+      <svg class="layer layer-3" data-depth="0.5" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice"><path d="M0 400 L0 300 L200 230 L340 300 L520 220 L700 310 L860 240 L1020 300 L1200 260 L1200 400Z" fill="#3b2a5e"/></svg>
+      <svg class="layer layer-4" data-depth="0.75" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 400 L0 340 Q300 300 600 335 Q900 370 1200 320 L1200 400Z" fill="#1a1530"/>
+        <g fill="#1a1530">
+          <path d="M60 345 l18 -60 l18 60z M100 342 l14 -46 l14 46z M1040 330 l20 -70 l20 70z M1090 328 l14 -48 l14 48z M1130 326 l17 -58 l17 58z M240 330 l12 -40 l12 40z"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-kicker">Expedición para <span data-config="herName"></span></p>
+      <h1 class="hero-title" data-config="heroTitle"></h1>
+      <p class="hero-sub" data-config="heroSubtitle"></p>
+      <button class="btn btn-primary btn-start" id="btn-start" type="button">Empezar la aventura 🥾</button>
+      <p class="counter" id="counter" aria-live="off"></p>
+      <a class="side-trails-link" href="#trails" id="link-trails">o explora los senderos secundarios ↓</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================== THE ROUTE ====================== -->
+    <section class="route" id="route" aria-label="La ruta principal">
+      <div class="route-title-wrap">
+        <div class="hanging-title">
+          <span class="hanging-thread" aria-hidden="true"></span>
+          <h2 class="route-title">La ruta</h2>
+          <p class="route-title-sub">Un campamento por cada canción</p>
+        </div>
+      </div>
+      <div class="pines-decor" aria-hidden="true"></div>
+      <div class="trail" id="trail">
+        <svg class="trail-svg" id="trail-svg" aria-hidden="true">
+          <path class="trail-base" id="trail-base" d=""/>
+          <path class="trail-drawn" id="trail-drawn" d=""/>
+          <circle class="trail-hiker" id="trail-hiker" r="7" cx="-20" cy="-20"/>
+        </svg>
+        <div class="stops" id="stops"></div>
+      </div>
+    </section>
+
+    <!-- ====================== THE SUMMIT ====================== -->
+    <section class="summit" id="summit" aria-label="La cumbre">
+      <div class="summit-sky" aria-hidden="true">
+        <div class="moon"></div>
+        <div class="summit-stars"></div>
+      </div>
+      <svg class="summit-peak" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path d="M0 420 L0 330 L260 250 L440 300 L600 120 L760 300 L940 240 L1200 320 L1200 420Z" fill="#2d2250"/>
+        <path d="M600 120 L650 178 L628 172 L606 190 L585 172 L560 180Z" fill="#e9e2ff"/>
+        <path d="M0 420 L0 380 Q600 330 1200 380 L1200 420Z" fill="#1a1530"/>
+        <g class="flag">
+          <line x1="600" y1="122" x2="600" y2="40" stroke="#f5f0ff" stroke-width="4"/>
+          <path class="flag-cloth" d="M602 42 Q630 36 660 46 Q632 56 602 64Z" fill="#d7263d"/>
+        </g>
+      </svg>
+      <div class="summit-content">
+        <p class="summit-alt"><span class="summit-alt-label">Cumbre</span> <span data-config="summitAltitude"></span></p>
+        <p class="summit-message" id="summit-message" aria-live="polite"></p>
+        <div class="summit-question" id="summit-question" hidden>
+          <h2 class="question" data-config="finalQuestion"></h2>
+          <div class="summit-buttons">
+            <button class="btn btn-yes" id="btn-yes" type="button">¡Sí! 💜</button>
+            <button class="btn btn-ghost" id="btn-think" type="button">Necesito pensarlo 💭</button>
+          </div>
+          <p class="think-message" id="think-message" hidden aria-live="polite"></p>
+        </div>
+        <div class="summit-after" id="summit-after" hidden>
+          <p class="yes-message" data-config="yesMessage"></p>
+          <p class="adventure-start">Inicio de nuestra aventura: <strong id="adventure-date"></strong></p>
+          <button class="btn btn-primary" type="button" data-open="backpack">Abrir la mochila 🎒</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== BONUS TRACKS (after the yes) ====================== -->
+    <section class="bonus" id="bonus" aria-label="Pistas bonus" hidden>
+      <p class="bonus-kicker">Lado B · pistas ocultas</p>
+      <h2 class="section-title">Pistas bonus</h2>
+      <p class="section-sub">Como las canciones escondidas al final de un disco. Estas eran para después del sí.</p>
+      <div class="bonus-stops" id="bonus-stops"></div>
+    </section>
+
+    <!-- ====================== SIDE TRAILS ====================== -->
+    <section class="side-trails" id="trails" aria-label="Senderos secundarios">
+      <h2 class="section-title">Senderos secundarios</h2>
+      <p class="section-sub">Sin prisa. Aquí no hay que llegar a ningún lado.</p>
+
+      <!-- Map -->
+      <div class="panel map-panel" id="places">
+        <h3 class="panel-title">🗺️ Mapa de aventuras</h3>
+        <p class="map-legend"><span>📍 Donde ya estuvimos</span><span>⛰️ Donde quiero ir contigo</span></p>
+        <div class="map" id="map" role="region" aria-label="Mapa de lugares"><p class="map-loading">Desplegando el mapa…</p></div>
+      </div>
+
+      <!-- Trivia -->
+      <div class="panel trivia-panel" id="trivia">
+        <h3 class="panel-title">🏅 ¿Cuánto conoces nuestra historia?</h3>
+        <div id="trivia-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <p>Hecho a mano por <span data-config="myName"></span>, una canción a la vez.</p>
+  </footer>
+
+  <!-- ====================== FIXED UI ====================== -->
+  <div class="altimeter" id="altimeter" aria-hidden="true">
+    <div class="alt-track"><div class="alt-fill" id="alt-fill"></div><div class="alt-marker" id="alt-marker">⛺</div></div>
+    <div class="alt-label" id="alt-label"></div>
+  </div>
+
+  <button class="fab fab-mute" id="btn-mute" type="button" aria-label="Silenciar todo" aria-pressed="false">🔊</button>
+
+  <button class="fab fab-backpack" id="btn-backpack" type="button" aria-label="Abrir la mochila" aria-haspopup="dialog">
+    <svg viewBox="0 0 64 64"><use href="#i-backpack"/></svg>
+    <span class="fab-badge" id="backpack-badge" hidden></span>
+  </button>
+
+  <!-- ====================== OVERLAYS ====================== -->
+  <div class="overlay" id="ov-backpack" role="dialog" aria-modal="true" aria-labelledby="bp-title" hidden>
+    <div class="sheet backpack-sheet">
+      <button class="close" type="button" aria-label="Cerrar">✕</button>
+      <h2 id="bp-title" class="sheet-title">La mochila</h2>
+      <p class="sheet-sub" id="bp-sub">Todo lo que llevas en la expedición.</p>
+      <div class="inventory" id="inventory"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-passport" role="dialog" aria-modal="true" aria-label="Pasaporte de aventurera" hidden>
+    <div class="sheet passport-sheet">
+      <button class="close" type="button" aria-label="Cerrar">✕</button>
+      <div class="passport" id="passport"></div>
+    </div>
+  </div>
+
+  <div class="overlay overlay-radio" id="ov-radio" role="dialog" aria-modal="true" aria-labelledby="radio-title" hidden>
+    <div class="sheet radio-sheet">
+      <button class="close" type="button" aria-label="Cerrar la radio (sigue sonando)">✕</button>
+      <div id="radio"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-letters" role="dialog" aria-modal="true" aria-labelledby="letters-title" hidden>
+    <div class="sheet letters-sheet">
+      <button class="close" type="button" aria-label="Cerrar">✕</button>
+      <h2 id="letters-title" class="sheet-title">Ábrela cuando…</h2>
+      <div class="envelopes" id="envelopes"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-letter" role="dialog" aria-modal="true" aria-labelledby="letter-title" hidden>
+    <div class="sheet letter-sheet">
+      <button class="close" type="button" aria-label="Cerrar carta">✕</button>
+      <article class="letter-paper" id="letter-paper"></article>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-bucket" role="dialog" aria-modal="true" aria-labelledby="bucket-title" hidden>
+    <div class="sheet bucket-sheet">
+      <button class="close" type="button" aria-label="Cerrar">✕</button>
+      <h2 id="bucket-title" class="sheet-title">Aventuras pendientes</h2>
+      <p class="sheet-sub">Ve marcando las que vayamos viviendo.</p>
+      <ul class="bucket" id="bucket"></ul>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-ticket" role="dialog" aria-modal="true" aria-labelledby="ticket-title" hidden>
+    <div class="sheet ticket-sheet">
+      <button class="close" type="button" aria-label="Cerrar">✕</button>
+      <h2 id="ticket-title" class="sheet-title">Tu boleto</h2>
+      <div id="ticket-wrap"></div>
+      <button class="btn btn-primary" id="btn-ticket-download" type="button">Descargar boleto 📥</button>
+      <p class="ticket-hint" id="ticket-hint" hidden></p>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-message" role="dialog" aria-modal="true" aria-labelledby="msg-title" hidden>
+    <div class="sheet message-sheet">
+      <button class="close" type="button" aria-label="Cerrar">✕</button>
+      <div class="msg-icon" id="msg-icon" aria-hidden="true"></div>
+      <h2 id="msg-title" class="sheet-title"></h2>
+      <p class="msg-text" id="msg-text"></p>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="web-layer" id="web-layer" aria-hidden="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/quote.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/route.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/summit.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

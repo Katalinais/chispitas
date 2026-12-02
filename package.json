@@ -1,0 +1,12 @@
+{
+  "name": "chispitas",
+  "private": true,
+  "type": "module",
+  "description": "A trail made of songs: a static page plus one Vercel Function for Spotify playback.",
+  "scripts": {
+    "dev": "node --env-file=.env scripts/dev-server.mjs",
+    "spotify:auth": "node --env-file=.env scripts/spotify-auth.mjs",
+    "phrases": "python3 scripts/apply_phrases.py"
+  },
+  "engines": { "node": ">=20" }
+}

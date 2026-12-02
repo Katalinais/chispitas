@@ -1,0 +1,550 @@
+/* =====================================================================
+   data.js — ALL the editable content of the page lives here.
+   ---------------------------------------------------------------------
+   • Edit the text between quotes. Keep commas and quotes intact.
+   • Anything in [BRACKETS] is a placeholder: replace it.
+   • An empty list ( [] ) hides its section automatically.
+   • File paths are relative to index.html (e.g. "img/photo1.jpg").
+   • Page text is in Spanish on purpose: it is written for her.
+   ===================================================================== */
+
+const CONFIG = {
+  herName: "[NOMBRE]",
+  myName: "[MI NOMBRE]",
+  herNickname: "[APODO, si tienes uno]",
+  metOn: "2025-08-07T16:00",          // YYYY-MM-DD, optionally with time: "2025-08-07T16:00"
+  heroTitle: "Una ruta hecha de canciones",
+  heroSubtitle: "Cada una me recuerda a ti. Acompáñame hasta la cumbre.",
+  summitAltitude: "5.200 m",               // altitude shown at the summit on the altimeter
+  finalMessage: "[Mensaje antes de la pregunta. Aparece letra por letra en la cumbre, así que puede ser de dos o tres frases.]",
+  finalQuestion: "¿Quieres ser mi novia?",
+  yesMessage: "[Mensaje cuando dice que sí]",
+  thinkMessage: "Tómate tu tiempo, aquí te espero 💜",
+  // Song that plays after the "yes" (optional). Path to an mp3, or "" for none.
+  yesSong: "",
+  yesSongStartSeconds: 0,
+  // Secret message shown after finding the 5 little spiders.
+  spiderSecretMessage: "[Mensaje secreto: encontraste todas las arañitas. Tu sentido arácnido es real.]",
+  // Initials for the constellation (decorative, under the heart).
+  initials: "[A] + [B]",
+  // "Why the 4th?" animation (made by animation/why_four.py). Use "" to hide it.
+  // Shown as the last stop before the summit.
+  fourAnimation: "img/why-four.mp4",
+  fourText: "Creo que después de pensarlo un montón y buscar cuál era el día perfecto, descubrí que no existía ese día perfecto. Lo importante es que, desde hoy, este día tiene otro significado para nosotras.",
+};
+
+/* ---------------------------------------------------------------------
+   SONGS — the main route. Each song is a camp, in order.
+   Add or remove { ... }, blocks freely.
+   - altitude: text for the altimeter (going up 150 m per camp).
+   - cover: square image (img/...). "" draws a generic cover.
+   - audio: optional own mp3 (full song) in /audio. Takes priority over everything.
+   - startSeconds / endSeconds: where the favorite line starts and ends (from synced lyrics).
+   - lineTimes: [second, word index] for each lyric line of the favorite line;
+     the ink animation follows these anchors.
+   - deezer: song link ("https://www.deezer.com/track/..."). Used for the
+     "Escucharla completa en Deezer" link and the 30 s preview fallback.
+   - spotify: song link. On desktop, if Spotify is configured (see README),
+     the full song plays starting right at the line.
+   - favoriteLine / why / moment: her texts (filled from phrases.txt for favoriteLine).
+   - photo: optional polaroid hanging from a spider web.
+   - stamp: emoji for the passport stamp.
+   --------------------------------------------------------------------- */
+const SONGS = [
+  // ---- Camp 1 ---- (line plays 1:44.23–1:55.15, synced with lyrics)
+  {
+    title: "Tu Manta", artist: "Milo J",
+    moment: "Recién hablábamos, tú seguías en USA.",
+    altitude: "1.000 m",
+    stamp: "🏕️",
+    cover: "",
+    audio: "", startSeconds: 104.23, endSeconds: 115.15,
+    deezer: "https://www.deezer.com/track/2617422342",
+    spotify: "https://open.spotify.com/track/0WEJDHCsiJyzyiJfHFGf63",
+    favoriteLine: "Dicen que es amor, yo no sé en verdad, pero presentí que ibas a llegar",
+    lineTimes: [[104.23, 0], [109.88, 9]], // [line start (s), index of its first word]
+    why: "Justo eso, no sabía qué era lo que me pasaba contigo, pero presentía que te llevaba esperando toda mi vida.",
+    photo: ""
+  },
+  // ---- Camp 2 ---- (line plays 0:12.35–0:22.73, synced with lyrics)
+  {
+    title: "Para Que Nadie Se Entere", artist: "Morat",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "1.150 m",
+    stamp: "🌲",
+    cover: "",
+    audio: "", startSeconds: 12.35, endSeconds: 22.73,
+    deezer: "https://www.deezer.com/track/460276122",
+    spotify: "https://open.spotify.com/track/0vHHaHdM35DqIXhrptjjvn",
+    favoriteLine: "Por el miedo a delatarme yo soy mi propio enemigo, todavía no sé que batallas deba emprender",
+    lineTimes: [[12.35, 0], [14.98, 5], [17.52, 10], [20.52, 15]], // [line start (s), index of its first word]
+    why: "En ese momento de confusión donde no sabía si decirte o no, justo sentía que por ese miedo a delatarme contigo yo era mi propia enemiga.",
+    photo: ""
+  },
+  // ---- Camp 3 ---- (line plays 0:49.58–1:11.05, synced with lyrics)
+  {
+    title: "Simplemente Pasan", artist: "Morat, Cami",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "1.300 m",
+    stamp: "🍄",
+    cover: "",
+    audio: "", startSeconds: 49.58, endSeconds: 71.05,
+    deezer: "https://www.deezer.com/track/1428718022",
+    spotify: "https://open.spotify.com/track/2GNR6Cxg2oZP6W3rwxgAoD",
+    favoriteLine: "Que bailemos Que lo peor que puede pasar es que nos gustemos Que a lo mejor de alguna otra vida nos conocemos Ay, qué suerte la mía que hoy te volví a encontrar en este lugar",
+    lineTimes: [[49.58, 0], [52.65, 2], [58.13, 12], [63.37, 22], [68.17, 33]], // [line start (s), index of its first word]
+    why: "¿Y si nos conocíamos de otra vida? No tenía sentido que sintiera esa conexión contigo. Qué suerte la mía que, después de casi un año, tuve la suerte de volver a encontrarte.",
+    photo: ""
+  },
+  // ---- Camp 4 ---- (line plays 0:18.52–0:32.68, synced with lyrics)  · note: whole song
+  {
+    title: "Cosas Que No Te Dije", artist: "Saiko",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "1.450 m",
+    stamp: "🔥",
+    cover: "",
+    audio: "", startSeconds: 18.52, endSeconds: 32.68,
+    deezer: "https://www.deezer.com/track/1489803022",
+    spotify: "https://open.spotify.com/track/5xSt1wxZobFcLzHrFakv6z",
+    favoriteLine: "Vamos a escribir nuestras iniciales juntas, eh La verdad que tú me gustas en invierno y en verano y Si te hago la pregunta El horóscopo dice que somos compatibles",
+    lineTimes: [[18.52, 0], [22.49, 7], [24.93, 13], [27.25, 19], [28.94, 24]], // [line start (s), index of its first word]
+    why: "Desde nuestras primeras conversaciones por WhatsApp revisé que fuésemos compatibles, porque al parecer para mí era muy importante ser compatible con mi amiga. Apenas me dijiste tu signo salí corriendo a revisar si éramos compatibles, y lo mejor de todo fue que el horóscopo dijo que sí.",
+    photo: ""
+  },
+  // ---- Camp 5 ---- (line plays 0:09.74–0:28.46, synced with lyrics)  · note: really the whole song
+  {
+    title: "Aprender a Quererte", artist: "Morat",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "1.600 m",
+    stamp: "🧭",
+    cover: "",
+    audio: "", startSeconds: 9.74, endSeconds: 28.46,
+    deezer: "https://www.deezer.com/track/126846593",
+    spotify: "https://open.spotify.com/track/47NKHRXdFtaNck3j2HIO9q",
+    favoriteLine: "Cuando te vi senti aalgo raro por dentro, una mezcla de miedo con locura y tu mirada me juró que si re pierdo habré perdido la más grande fortuna",
+    lineTimes: [[9.74, 0], [14.82, 8], [19.11, 14], [24.16, 23]], // [line start (s), index of its first word]
+    why: "Realmente esta canción entera me hace pensar en ti, porque tal como lo dice la frase, fue lo que sentí desde que te vi. Supe desde hace muchísimo tiempo que si yo te dejaba ir estaría cometiendo un grave error, pero lo más importante es que si algo quise desde que empezamos a hablar fue aprender a quererte, quererte como tú quieres que te quieran.",
+    photo: ""
+  },
+  // ---- Camp 6 ---- (line plays 0:46.09–0:57.88, synced with lyrics)
+  {
+    title: "Hablar de Ti", artist: "Gepe",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "1.750 m",
+    stamp: "🦇",
+    cover: "",
+    audio: "", startSeconds: 46.09, endSeconds: 57.88,
+    deezer: "https://www.deezer.com/track/3248078381",
+    spotify: "https://open.spotify.com/track/0uWGpqzemYAUegQ4QgIRLk",
+    favoriteLine: "Me encanta esa manera en ti, me gusta tanto que puedo quedarme a hablar sobre ti para siempre",
+    lineTimes: [[46.09, 0], [52.22, 6]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 7 ---- (line plays 1:35.93–1:47.03, synced with lyrics)  · note: not sure
+  {
+    title: "Espacio Sideral", artist: "Jesse & Joy",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "1.900 m",
+    stamp: "🕸️",
+    cover: "",
+    audio: "", startSeconds: 95.93, endSeconds: 107.03,
+    deezer: "https://www.deezer.com/track/783900",
+    spotify: "https://open.spotify.com/track/3OIoy3TNU7CL5PTaHOGmbR",
+    favoriteLine: "Me siento tan normal, tan frágil, tan real, me elevas al espacio sideral",
+    lineTimes: [[95.93, 0], [98.78, 4], [101.55, 8]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 8 ---- (line plays 1:21.23–1:25.58, synced with lyrics)
+  {
+    title: "EAVEMARÍA", artist: "Nanpa Básico, Camilo",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "2.050 m",
+    stamp: "🌙",
+    cover: "",
+    audio: "", startSeconds: 81.23, endSeconds: 85.58,
+    deezer: "https://www.deezer.com/track/3353400121",
+    spotify: "https://open.spotify.com/track/19AkLxXcglb4NXjjJ5ynB3",
+    favoriteLine: "Yo estaba en la vida cuadrando mis cosas pa estar lista para ti",
+    lineTimes: [[81.23, 0]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 9 ---- (line plays 0:30.29–0:57.59, synced with lyrics)
+  {
+    title: "El Cisne", artist: "Camilo",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "2.200 m",
+    stamp: "🎸",
+    cover: "",
+    audio: "", startSeconds: 30.29, endSeconds: 57.59,
+    deezer: "https://www.deezer.com/track/4265221162",
+    spotify: "https://open.spotify.com/track/5qJvGe9BEcBRV4YD57rZnh",
+    favoriteLine: "Gracias al cielo que entre tanta gente tú desde lejos me dijiste vente y decidimos ir contracorriente hacia el mismo lugar. Algo en mi supo que llegue lo sentí cuando te encontré, supe que tu eras mi casa porque no es donde sino quién te abraza",
+    lineTimes: [[30.29, 0], [33.68, 7], [37.2, 13], [43.99, 21], [47.46, 27], [51.54, 32], [54.29, 38]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 10 ---- (line plays 1:42.17–1:48.53, synced with lyrics)  · note: whole song
+  {
+    title: "A VOS", artist: "Milo J",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "2.350 m",
+    stamp: "⭐",
+    cover: "",
+    audio: "", startSeconds: 102.17, endSeconds: 108.53,
+    deezer: "https://www.deezer.com/track/3227161611",
+    spotify: "https://open.spotify.com/track/2Yr4uOmBLMepYXQbhOVNTO",
+    favoriteLine: "Gritemosle al tiempo que pare, soltate, enojate, retame y si un día te hago mal si debes soltame",
+    lineTimes: [[102.17, 0], [104.54, 5], [105.86, 8]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 11 ---- (line plays 2:29.46–2:37.08, synced with lyrics)
+  {
+    title: "Corazón", artist: "Danny Ocean",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "2.500 m",
+    stamp: "🗺️",
+    cover: "",
+    audio: "", startSeconds: 149.46, endSeconds: 157.08,
+    deezer: "https://www.deezer.com/track/3486464711",
+    spotify: "https://open.spotify.com/track/29CqIhaoPStcIs4mk7T0lv",
+    favoriteLine: "Fue tan fácil para ti enamorarme con tu corazón",
+    lineTimes: [[149.46, 0], [151.65, 5]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 12 ---- (line plays 0:43.86–0:51.23, synced with lyrics)  · note: whole song
+  {
+    title: "Es Por Ti", artist: "Juanes",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "2.650 m",
+    stamp: "🎒",
+    cover: "",
+    audio: "", startSeconds: 43.86, endSeconds: 51.23,
+    deezer: "https://www.deezer.com/track/1098748",
+    spotify: "https://open.spotify.com/track/3b1IQflSLrgzYQPGFzI9cl",
+    favoriteLine: "Es por ti que late mi corazón",
+    lineTimes: [[43.86, 0], [47.55, 3]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 13 ---- (line plays 1:13.46–1:35.74, synced with lyrics)  · note: whole song
+  {
+    title: "Donde Nadie Pueda Ir", artist: "Manuel Medrano",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "2.800 m",
+    stamp: "🌧️",
+    cover: "",
+    audio: "", startSeconds: 73.46, endSeconds: 95.74,
+    deezer: "https://www.deezer.com/track/109864136",
+    spotify: "https://open.spotify.com/track/05xgON7xWm3yN1yarMHdBv",
+    favoriteLine: "Y siempre que quieras a la hora que lo quieras voy a estar contigo ahí, escondidos hasta el fin, juntos donde nadie pueda ir",
+    lineTimes: [[73.46, 0], [75.96, 4], [79.13, 10], [82.04, 15], [87.84, 20], [91.13, 22]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 14 ---- (line plays 0:27.05–0:47.57, synced with lyrics)  · note: whole song
+  {
+    title: "Desde Que Te Tengo", artist: "Carín León",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "2.950 m",
+    stamp: "🌄",
+    cover: "",
+    audio: "", startSeconds: 27.05, endSeconds: 47.57,
+    deezer: "https://www.deezer.com/track/3984505431",
+    spotify: "https://open.spotify.com/track/27aIkG6qb03S40uNAorXkM",
+    favoriteLine: "Lo que me resta de vida se me hace poco pa tanto que siento que quiero darte ya viendola bien no me va alcanzar, la perfección es de Dios y a ti Dios la neta cuando te hizo y te puso la belleza se le fueron cucharadas de más",
+    lineTimes: [[27.05, 0], [30.39, 10], [32.69, 17], [37.84, 24], [40.86, 35], [43.3, 43]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 15 ---- (line plays 0:57.35–1:19.52, synced with lyrics)
+  {
+    title: "Hecha Pa' Mí", artist: "Grupo Frontera",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "3.100 m",
+    stamp: "🦉",
+    cover: "",
+    audio: "", startSeconds: 57.35, endSeconds: 79.52,
+    deezer: "https://www.deezer.com/track/3564524171",
+    spotify: "https://open.spotify.com/track/3AIVCSqTfDX9NxStqhi80S",
+    favoriteLine: "Porque has de saber que yo estoy hecho pa ti, Has de saber que tu estás hecha pa mi, pa mi, pa mi, así a la medida, donde andabas perdida. Le doy gracias a Dios porque me mando lo que tanto pedía",
+    lineTimes: [[57.35, 0], [62.38, 10], [67.74, 23], [72.52, 30]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 16 ---- (line plays 0:11.84–0:37.23, synced with lyrics)  · note: whole song?
+  {
+    title: "Tú de Qué Vas", artist: "Franco De Vita",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "3.250 m",
+    stamp: "🕷️",
+    cover: "",
+    audio: "", startSeconds: 11.84, endSeconds: 37.23,
+    deezer: "https://www.deezer.com/track/13245772",
+    spotify: "https://open.spotify.com/track/7amQluC4Fu6q8OYJOyPO3y",
+    favoriteLine: "Si me dieran a elegir una vez más te elegiría sin pensarlo, es que no hay nada que pensar, que no existe ni motivo ni razón, para dudarlo ni un segundo, porque tu has sido lo mejor que tocó este corazón",
+    lineTimes: [[11.84, 0], [16.1, 8], [19.81, 12], [22.99, 19], [32.21, 31]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 17 ---- (line plays 0:00.34–0:19.02, synced with lyrics)  · note: whole song?
+  {
+    title: "Tengo Ganas", artist: "Andrés Cepeda",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "3.400 m",
+    stamp: "🌌",
+    cover: "",
+    audio: "", startSeconds: 0.34, endSeconds: 19.02,
+    deezer: "https://www.deezer.com/track/2702750942",
+    spotify: "https://open.spotify.com/track/2jS4metN4Sfsp4DCjo17IB",
+    favoriteLine: "Tengo ganas, tengo tiempo y mil canciones que cantarte, tengo historias, tengo cosas que contarte, más hoy tengo tu llegada y mi mano voy a darte",
+    lineTimes: [[0.34, 0], [2.4, 2], [7.23, 9], [12.11, 15]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 18 ---- (line plays 3:01.77–3:20.25, synced with lyrics)  · note: whole song
+  {
+    title: "Make You Feel My Love", artist: "Adele",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "3.550 m",
+    stamp: "🎧",
+    cover: "",
+    audio: "", startSeconds: 181.77, endSeconds: 200.25,
+    deezer: "https://www.deezer.com/track/512575682",
+    spotify: "https://open.spotify.com/track/273QnyCvJB65rScHJ1nPZb",
+    favoriteLine: "Nothing that i wouln't do, go to the ends of the earth for you to make you feel my love",
+    lineTimes: [[181.77, 0], [187.81, 5], [193.98, 14]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 19 ---- (line plays 0:57.15–1:13.04, synced with lyrics)
+  {
+    title: "DesOrden", artist: "Alleh",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "3.700 m",
+    stamp: "🪨",
+    cover: "",
+    audio: "", startSeconds: 57.15, endSeconds: 73.04,
+    deezer: "https://www.deezer.com/track/3997549851",
+    spotify: "https://open.spotify.com/track/2Fd7PA5quhm73Aw7H3FwwN",
+    favoriteLine: "Si me preguntan que me gusta más de ti no me decido, creo que fue la adicción de tus besos, fue la razón de mi deorden fueron tantas horas pero nunca olvidé lo lindo que fue la primera vez",
+    lineTimes: [[57.15, 0], [61.3, 12], [64.11, 20], [66.25, 26], [70.6, 32]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 20 ---- (line plays 1:10.22–1:25.30, synced with lyrics)  · note: whole song
+  {
+    title: "Baúl de los Recuerdos, Part 1", artist: "Kapo, Yandel",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "3.850 m",
+    stamp: "❄️",
+    cover: "",
+    audio: "", startSeconds: 70.22, endSeconds: 85.3,
+    deezer: "https://www.deezer.com/track/3427618591",
+    spotify: "https://open.spotify.com/track/4eA0BFHcxY2C6O1MORav8w",
+    favoriteLine: "Le pido a Dios que mis ojos te preste pa que te vea cuando despierte y quizas la cama me sirva de testigo pa que te explique lo que se siente dormir contigo",
+    lineTimes: [[70.22, 0], [72.72, 9], [76.08, 15], [80.88, 23]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 21 ---- (line plays 1:05.28–1:32.70, synced with lyrics)
+  {
+    title: "Vivo en el Limbo", artist: "Kaleth Morales, Andrés Herrera",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "4.000 m",
+    stamp: "🌋",
+    cover: "",
+    audio: "", startSeconds: 65.28, endSeconds: 92.7,
+    deezer: "https://www.deezer.com/track/14927757",
+    spotify: "https://open.spotify.com/track/6qvCE9WhoF57af6boMwaOz",
+    favoriteLine: "Además de ser linda, me cambiaste la vida y la forma de pensar, decir las cosas y malas costumbres que tenía. Y eso es lo que me tiene contento que no puedo callar lo que siento, eres la que me inspira, la que mi alma indica y es por eso que te quiero, que te adoro y cada momento el corazón me grita que eres la dueña de mis sentimientos",
+    lineTimes: [[65.28, 0], [67.25, 4], [69.02, 8], [71.51, 16], [74.22, 22], [76.79, 29], [80.87, 36], [83.05, 41], [84.74, 47], [87.41, 56], [90.05, 63]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 22 ---- (line plays 0:09.85–0:33.15, synced with lyrics)  · note: whole song
+  {
+    title: "carita linda ;)", artist: "Alleh",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "4.150 m",
+    stamp: "🧗",
+    cover: "",
+    audio: "", startSeconds: 9.85, endSeconds: 33.15,
+    deezer: "https://www.deezer.com/track/4389116521",
+    spotify: "https://open.spotify.com/track/64N5BvavEYBpPoUXglzTQL",
+    favoriteLine: "En ti voa' gastar to mis \"te amo\" no me importa el final que tengamos, si el final no es el tiempo sino en quién lo gastamos y contigo quisiera gastarme 3 vidas enteras, ya te di mi corazón haz con el lo que quieras. A ti te doy lo que pidas mi carita linda",
+    lineTimes: [[9.85, 0], [13.89, 8], [16.46, 15], [21.73, 27], [26.03, 34], [29.99, 45]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 23 ---- (line plays 0:12.05–0:29.86, synced with lyrics)  · note: whole song
+  {
+    title: "911", artist: "Feid, Nacho",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "4.300 m",
+    stamp: "☄️",
+    cover: "",
+    audio: "", startSeconds: 12.05, endSeconds: 29.86,
+    deezer: "https://www.deezer.com/track/353457511",
+    spotify: "https://open.spotify.com/track/1denQBP7H6fh9BXaTIgvQy",
+    favoriteLine: "Dicen que el amor solo llega una vez, y yo se que contigo lo encontré, eres todo lo que un día quise tener. Tu cuerpo, tu carita y tu forma de ser",
+    lineTimes: [[12.05, 0], [16.89, 8], [21.47, 15], [25.66, 23], [28.67, 28]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 24 ---- (line plays 1:59.94–2:22.41, synced with lyrics)  · note: whole song
+  {
+    title: "Para Siempre", artist: "Kany García",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "4.450 m",
+    stamp: "🌕",
+    cover: "",
+    audio: "", startSeconds: 119.94, endSeconds: 142.41,
+    deezer: "https://www.deezer.com/track/488058752",
+    spotify: "https://open.spotify.com/track/2hut8CKkX5obUCgsbp3RHb",
+    favoriteLine: "Déjame abrazarte para siempre, déjame besarte a mi manera, agarrar tu mano donde sea, porque yo he nacido pa quererte. Yo quiero ser tu compañera y solo sumar a tu vida",
+    lineTimes: [[119.94, 0], [122.96, 4], [125.85, 9], [128.79, 14], [133.21, 20], [135.41, 25]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 25 ---- (line plays 2:33.29–3:18.48, synced with lyrics)  · note: whole song
+  {
+    title: "Tanto", artist: "Jesse & Joy, Luis Fonsi",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "4.600 m",
+    stamp: "🏔️",
+    cover: "",
+    audio: "", startSeconds: 153.29, endSeconds: 198.48,
+    deezer: "https://www.deezer.com/track/954317072",
+    spotify: "https://open.spotify.com/track/3bCuNSiaBHqxdevMYEnGpe",
+    favoriteLine: "Te amo tanto, tanto que no sé explicarlo, tanto que hasta yo me espanto solo de pensar, que te amo tanto, tanto que me siento tonta, tonta que me duela tanto cuando tu no estás, tanto y para que imagines cuanto, cuenta todas las estrellas, súmale todas mis pecas y cuando creas que ya se acerca súmale una más",
+    lineTimes: [[153.29, 0], [156.36, 3], [159.55, 8], [165.59, 17], [169.45, 21], [172.92, 26], [179.99, 35], [182.85, 36], [186.23, 41], [189.72, 45], [192.75, 49]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Camp 26 ---- (line plays 0:48.66–1:07.22, synced with lyrics)
+  {
+    title: "The First Time", artist: "Damiano David",
+    moment: "[Cuándo / qué estaba pasando]",
+    altitude: "4.750 m",
+    stamp: "💜",
+    cover: "",
+    audio: "", startSeconds: 48.66, endSeconds: 67.22,
+    deezer: "https://www.deezer.com/track/3388915941",
+    spotify: "https://open.spotify.com/track/2t4RCWbICUqhPKVQeA7VPq",
+    favoriteLine: "Nothing could ever compare a kiss, a touch, a song that made me cry and all the drugs I've done, they never got me higher than the first time we met, there's Nothing like the first time we met",
+    lineTimes: [[48.66, 0], [52.21, 4], [55.73, 14], [59.63, 25], [62.56, 31]], // [line start (s), index of its first word]
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  }
+];
+
+/* ---------------------------------------------------------------------
+   BONUS_SONGS — hidden tracks, like the ones at the end of an album.
+   They show up below the summit (and in the Radio) ONLY after the "yes".
+   Same fields as above, without altitude or stamp. Use [] to hide them.
+   --------------------------------------------------------------------- */
+const BONUS_SONGS = [
+  // ---- Bonus track 1 ----
+  {
+    title: "[Canción bonus 1]", artist: "[Artista]",
+    moment: "[Cuándo / qué estaba pasando]",
+    cover: "",
+    audio: "", startSeconds: 0,
+    deezer: "",
+    spotify: "",
+    favoriteLine: "[LA FRASE FAVORITA — la escribo yo]",
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+  // ---- Bonus track 2 ----
+  {
+    title: "[Canción bonus 2]", artist: "[Artista]",
+    moment: "[Cuándo / qué estaba pasando]",
+    cover: "",
+    audio: "", startSeconds: 0,
+    deezer: "",
+    spotify: "",
+    favoriteLine: "[LA FRASE FAVORITA — la escribo yo]",
+    why: "[Por qué me recuerda a ti]",
+    photo: ""
+  },
+];
+
+/* Campfire: things I like about her (10–20). They pop out as sparks. */
+const CAMPFIRE_REASONS = [
+  "[Tu risa cuando...]",
+  "[Cómo te emocionas con...]",
+  "[Cosa que me gusta de ti 3]",
+  "[Cosa que me gusta de ti 4]",
+  "[Cosa que me gusta de ti 5]",
+  "[Cosa que me gusta de ti 6]",
+  "[Cosa que me gusta de ti 7]",
+  "[Cosa que me gusta de ti 8]",
+  "[Cosa que me gusta de ti 9]",
+  "[Cosa que me gusta de ti 10]",
+];
+
+/* Constellation: stars holding memories (6–10). Touching them all draws a heart. */
+const CONSTELLATION = [
+  { title: "[Recuerdo 1]", text: "[Detalle]" },
+  { title: "[Recuerdo 2]", text: "[Detalle]" },
+  { title: "[Recuerdo 3]", text: "[Detalle]" },
+  { title: "[Recuerdo 4]", text: "[Detalle]" },
+  { title: "[Recuerdo 5]", text: "[Detalle]" },
+  { title: "[Recuerdo 6]", text: "[Detalle]" },
+  { title: "[Recuerdo 7]", text: "[Detalle]" },
+  { title: "[Recuerdo 8]", text: "[Detalle]" },
+];
+
+/* Map. kind: "visited" (📍 we've been there / reminds me of you) or "planned" (⛰️ I want to go with you).
+   To get lat/lng: right-click the place in Google Maps → copy the numbers. */
+const PLACES = [
+  { name: "[Lugar donde estuvimos]", lat: 4.711, lng: -74.072, kind: "visited", note: "[Qué pasó ahí]", photo: "" },
+  { name: "[Otro lugar nuestro]",    lat: 5.535, lng: -73.367, kind: "visited", note: "[Qué pasó ahí]", photo: "" },
+  { name: "[Montaña a la que iremos]", lat: 6.437, lng: -72.334, kind: "planned", note: "[Por qué quiero ir contigo]" },
+  { name: "[Otro destino pendiente]",  lat: 4.6,   lng: -75.5,   kind: "planned", note: "[Por qué quiero ir contigo]" },
+];
+
+/* "Open when…" letters — unlocked after the yes. */
+const LETTERS = [
+  { openWhen: "Ábrela cuando me extrañes", text: "[...]" },
+  { openWhen: "Ábrela cuando tengas un mal día", text: "[...]" },
+  { openWhen: "Ábrela cuando no puedas dormir", text: "[...]" },
+  { openWhen: "Ábrela antes de nuestra primera montaña juntos", text: "[...]" },
+];
+
+/* Bucket list of adventures (she can tick them off). */
+const ADVENTURES = [
+  "[Subir a ... al amanecer]",
+  "[Maratón de Hora de Aventura con ...]",
+  "[Ver la nueva de Spider-Man en el cine]",
+  "[Acampar bajo las estrellas]",
+];
+
+/* Ticket for the first adventure (final prize, downloadable as an image). */
+const TICKET = {
+  destination: "[Primera aventura juntos]",
+  date: "[Cuando tú digas]",
+  includes: "[Ej: termo de chocolate, playlist y yo]",
+};
+
+/* Optional trivia. "correct" is the index of the right option, starting at 0. */
+const TRIVIA = [
+  { question: "[¿Dónde nos conocimos?]", options: ["[Opción A]", "[Opción B]", "[Opción C]"], correct: 1 },
+  { question: "[¿Cuál fue la primera canción que te mandé?]", options: ["[Opción A]", "[Opción B]", "[Opción C]"], correct: 0 },
+  { question: "[¿Qué pedí la primera vez que comimos juntos?]", options: ["[Opción A]", "[Opción B]", "[Opción C]"], correct: 2 },
+];
+
+/* 5 short notes for the little spiders hidden around the page. */
+const SPIDER_NOTES = [
+  "[Mensajito arañita 1]",
+  "[Mensajito arañita 2]",
+  "[Mensajito arañita 3]",
+  "[Mensajito arañita 4]",
+  "[Mensajito arañita 5]",
+];

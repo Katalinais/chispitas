@@ -1,0 +1,7 @@
+# Not needed on the server
+scripts/
+animation/
+phrases.txt
+README.md
+.env
+.env.example
