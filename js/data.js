@@ -380,7 +380,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/64N5BvavEYBpPoUXglzTQL",
     favoriteLine: "En ti voa' gastar to mis \"te amo\" no me importa el final que tengamos, si el final no es el tiempo sino en quién lo gastamos y contigo quisiera gastarme 3 vidas enteras, ya te di mi corazón haz con el lo que quieras. A ti te doy lo que pidas mi carita linda",
     lineTimes: [[9.85, 0], [13.89, 8], [16.46, 15], [21.73, 27], [26.03, 34], [29.99, 45]], // [line start (s), index of its first word]
-    why: "Esta canción me recuerda mucho a cómo me sentía al principio, al miedo que tenía de aventurarme al amor y a todas las dudas que pasaban por mi cabeza. Pero qué bonito fue darme cuenta de lo rápido que ese miedo se fue convirtiendo en unas ganas inmensas de vivirlo todo contigo. Hoy sé que quiero compartir mi vida contigo, que quisiera gastarme tres vidas enteras a tu lado y que no me alcanzaría el tiempo para darte todos los \"te amo\" que tengo guardados. Y aunque espero que seamos capaces de construir algo que dure toda la vida, también tengo claro que quiero disfrutar cada segundo de este camino contigo. Al final, ya tienes mi corazón, mi carita linda, y puedes hacer con él lo que quieras.",
+    why: "Esta canción me recuerda mucho a cómo me sentía al principio, al miedo que tenía de aventurarme al amor. Pero qué bonito fue darme cuenta de lo rápido que ese miedo se fue convirtiendo en unas ganas inmensas de vivirlo todo contigo. Hoy sé que quiero compartir mi vida contigo, que quisiera gastarme tres vidas enteras a tu lado y que no me alcanzaría el tiempo para darte todos los \"te amo\" que tengo guardados. Y aunque espero que seamos capaces de construir algo que dure toda la vida, también tengo claro que quiero disfrutar cada segundo de este camino contigo. Al final, ya tienes mi corazón, mi carita linda, y puedes hacer con él lo que quieras.",
     photo: ""
   },
   // ---- Camp 23 ---- (line plays 0:12.05–0:29.86, synced with lyrics)  · note: whole song
@@ -395,7 +395,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/1denQBP7H6fh9BXaTIgvQy",
     favoriteLine: "Dicen que el amor solo llega una vez, y yo se que contigo lo encontré, eres todo lo que un día quise tener. Tu cuerpo, tu carita y tu forma de ser",
     lineTimes: [[12.05, 0], [16.89, 8], [21.47, 15], [25.66, 23], [28.67, 28]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Yo sé que contigo encontré el amor, definitivamente eres todo lo que un día quise tener y mejor de lo que en algún momento pude imaginar ",
     photo: ""
   },
   // ---- Camp 24 ---- (line plays 1:59.94–2:22.41, synced with lyrics)  · note: whole song
@@ -410,7 +410,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/2hut8CKkX5obUCgsbp3RHb",
     favoriteLine: "Déjame abrazarte para siempre, déjame besarte a mi manera, agarrar tu mano donde sea, porque yo he nacido pa quererte. Yo quiero ser tu compañera y solo sumar a tu vida",
     lineTimes: [[119.94, 0], [122.96, 4], [125.85, 9], [128.79, 14], [133.21, 20], [135.41, 25]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Quiero poder abrazarte y besarte toda la vida, poder agarrar tu mano donde sea, porque siento que nací para quererte, pero lo que más quiero realmente es acompañarte en tu vida y sumarle a ella, como siempre si en algún momento deja de ser así suéltame",
     photo: ""
   },
   // ---- Camp 25 ---- (line plays 2:33.29–3:18.48, synced with lyrics)  · note: whole song
@@ -425,7 +425,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/3bCuNSiaBHqxdevMYEnGpe",
     favoriteLine: "Te amo tanto, tanto que no sé explicarlo, tanto que hasta yo me espanto solo de pensar, que te amo tanto, tanto que me siento tonta, tonta que me duela tanto cuando tu no estás, tanto y para que imagines cuanto, cuenta todas las estrellas, súmale todas mis pecas y cuando creas que ya se acerca súmale una más",
     lineTimes: [[153.29, 0], [156.36, 3], [159.55, 8], [165.59, 17], [169.45, 21], [172.92, 26], [179.99, 35], [182.85, 36], [186.23, 41], [189.72, 45], [192.75, 49]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Esta es la mejor manera de explicar cuanto te amo, no lo puedo explicar mejor, siempre que quieras imaginar cuánto te amo, cuenta todas las estrellas, súmale todas mis pecas y cuando creas que ya se acerca súmale una más ",
     photo: ""
   },
   // ---- Camp 26 ---- (line plays 0:48.66–1:07.22, synced with lyrics)
