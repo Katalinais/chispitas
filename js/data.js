@@ -365,7 +365,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/6qvCE9WhoF57af6boMwaOz",
     favoriteLine: "Además de ser linda, me cambiaste la vida y la forma de pensar, decir las cosas y malas costumbres que tenía. Y eso es lo que me tiene contento que no puedo callar lo que siento, eres la que me inspira, la que mi alma indica y es por eso que te quiero, que te adoro y cada momento el corazón me grita que eres la dueña de mis sentimientos",
     lineTimes: [[65.28, 0], [67.25, 4], [69.02, 8], [71.51, 16], [74.22, 22], [76.79, 29], [80.87, 36], [83.05, 41], [84.74, 47], [87.41, 56], [90.05, 63]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Además de ser linda, llegaste a cambiarme la vida de maneras que probablemente ni te imaginas. Cambiaste mi forma de pensar, de actuar y hasta algunas costumbres que tenía. Me has enseñado tantas cosas y me has dado unas ganas enormes de ser mejor persona. Eres quien me inspira todos los días, a quien admiro por su fortaleza, su disciplina y su valentía. Y creo que por eso me cuesta tanto guardar lo que siento por ti, porque tengo tantas cosas bonitas que decirte y tantas razones para quererte que simplemente no me alcanzan las palabras. ",
     photo: ""
   },
   // ---- Camp 22 ---- (line plays 0:09.85–0:33.15, synced with lyrics)  · note: whole song
@@ -380,7 +380,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/64N5BvavEYBpPoUXglzTQL",
     favoriteLine: "En ti voa' gastar to mis \"te amo\" no me importa el final que tengamos, si el final no es el tiempo sino en quién lo gastamos y contigo quisiera gastarme 3 vidas enteras, ya te di mi corazón haz con el lo que quieras. A ti te doy lo que pidas mi carita linda",
     lineTimes: [[9.85, 0], [13.89, 8], [16.46, 15], [21.73, 27], [26.03, 34], [29.99, 45]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Esta canción me recuerda mucho a cómo me sentía al principio, al miedo que tenía de aventurarme al amor y a todas las dudas que pasaban por mi cabeza. Pero qué bonito fue darme cuenta de lo rápido que ese miedo se fue convirtiendo en unas ganas inmensas de vivirlo todo contigo. Hoy sé que quiero compartir mi vida contigo, que quisiera gastarme tres vidas enteras a tu lado y que no me alcanzaría el tiempo para darte todos los \"te amo\" que tengo guardados. Y aunque espero que seamos capaces de construir algo que dure toda la vida, también tengo claro que quiero disfrutar cada segundo de este camino contigo. Al final, ya tienes mi corazón, mi carita linda, y puedes hacer con él lo que quieras.",
     photo: ""
   },
   // ---- Camp 23 ---- (line plays 0:12.05–0:29.86, synced with lyrics)  · note: whole song
