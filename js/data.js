@@ -447,27 +447,29 @@ const SONGS = [
    Same fields as above, without altitude or stamp. Use [] to hide them.
    --------------------------------------------------------------------- */
 const BONUS_SONGS = [
-  // ---- Bonus track 1 ----
+  // ---- Bonus track 1 ---- (line plays 1:39.43–1:55.10, synced with lyrics)
   {
-    title: "[Canción bonus 1]", artist: "[Artista]",
+    title: "Morfina", artist: "HUMBE",
     moment: "[Cuándo / qué estaba pasando]",
     cover: "",
-    audio: "", startSeconds: 0,
-    deezer: "",
-    spotify: "",
-    favoriteLine: "[LA FRASE FAVORITA — la escribo yo]",
+    audio: "", startSeconds: 99.43, endSeconds: 115.1,
+    deezer: "https://www.deezer.com/track/3638513312",
+    spotify: "https://open.spotify.com/track/0zLr0KLp3KUKGRBzgsrVK2",
+    favoriteLine: "Te amará mi alma cuando mi cabeza deje de pensar, cuando no haya tiempo y este corazón deje de palpitar",
+    lineTimes: [[99.43, 0], [108.1, 10]], // [line start (s), index of its first word]
     why: "[Por qué me recuerda a ti]",
     photo: ""
   },
-  // ---- Bonus track 2 ----
+  // ---- Bonus track 2 ---- (line plays 0:29.17–0:55.66, synced with lyrics)
   {
-    title: "[Canción bonus 2]", artist: "[Artista]",
+    title: "Cuando Estamos Solas", artist: "Jesse & Joy",
     moment: "[Cuándo / qué estaba pasando]",
     cover: "",
-    audio: "", startSeconds: 0,
-    deezer: "",
-    spotify: "",
-    favoriteLine: "[LA FRASE FAVORITA — la escribo yo]",
+    audio: "", startSeconds: 29.17, endSeconds: 55.66,
+    deezer: "https://www.deezer.com/track/3025973601",
+    spotify: "https://open.spotify.com/track/36E5cnvLlDtNJTvfhDi5ZX",
+    favoriteLine: "Cuando estamos solas, solitas las dos, ve el reloj y se van los días. Cuando estamos solas, ya no somos dos, tú, tú me elevas donde sé que me llevas y eso no se oculta",
+    lineTimes: [[29.17, 0], [33.13, 6], [37.12, 14], [41.74, 21], [48.66, 30]], // [line start (s), index of its first word]
     why: "[Por qué me recuerda a ti]",
     photo: ""
   },
