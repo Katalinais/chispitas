@@ -528,9 +528,9 @@ const TICKET = {
 
 /* 5 short notes for the little spiders hidden around the page. */
 const SPIDER_NOTES = [
-  "[Mensajito arañita 1]",
-  "[Mensajito arañita 2]",
-  "[Mensajito arañita 3]",
-  "[Mensajito arañita 4]",
-  "[Mensajito arañita 5]",
+  "Hola, te quiero",
+  "Que ganas de una coquita",
+  "Tenemos que ver una serie",
+  "Algún día me enseñas a tejer?",
+  "Como me encantaaas mujeer",
 ];
