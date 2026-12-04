@@ -301,7 +301,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/2jS4metN4Sfsp4DCjo17IB",
     favoriteLine: "Tengo ganas, tengo tiempo y mil canciones que cantarte, tengo historias, tengo cosas que contarte, más hoy tengo tu llegada y mi mano voy a darte",
     lineTimes: [[0.34, 0], [2.4, 2], [7.23, 9], [12.11, 15]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Tengo ganas de construir algo bonito contigo, de hacer que esto funcione y de seguir descubriendo cada día un poquito más de ti. Tengo mil historias que contarte, tantas cosas que quiero compartir contigo y muchas canciones que todavía quiero dedicarte. Pero lo más importante es que hoy te tengo a ti. Llegaste a mi vida y, desde entonces, no he dejado de pensar en todo lo que quiero compartir contigo. Hoy quiero darte mi mano, caminar a tu lado y descubrir hasta dónde podemos llegar juntas. Porque tengo ganas, tengo tiempo y, sobre todo, tengo a alguien con quien quiero compartirlo todo: tú.",
     photo: ""
   },
   // ---- Camp 18 ---- (line plays 3:01.77–3:20.25, synced with lyrics)  · note: whole song
@@ -316,7 +316,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/273QnyCvJB65rScHJ1nPZb",
     favoriteLine: "Nothing that i wouln't do, go to the ends of the earth for you to make you feel my love",
     lineTimes: [[181.77, 0], [187.81, 5], [193.98, 14]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Realmente, más importante que todo el amor que siento por ti, es que tú puedas sentirlo también. Quiero aprender a quererte como te gusta que te quieran, entender tus formas de recibir amor y encontrar siempre la manera de hacerte saber lo importante que eres para mí. Quiero estar para ti, acompañarte, cuidarte y hacer todo lo que esté a mi alcance para verte feliz. No quiero que tengas que conformarte con escuchar que te amo; quiero demostrártelo tantas veces y de tantas maneras que nunca tengas que dudarlo. Te aseguro que esa será siempre una de mis prioridades.",
     photo: ""
   },
   // ---- Camp 19 ---- (line plays 0:57.15–1:13.04, synced with lyrics)
@@ -329,9 +329,9 @@ const SONGS = [
     audio: "", startSeconds: 57.15, endSeconds: 73.04,
     deezer: "https://www.deezer.com/track/3997549851",
     spotify: "https://open.spotify.com/track/2Fd7PA5quhm73Aw7H3FwwN",
-    favoriteLine: "Si me preguntan que me gusta más de ti no me decido, creo que fue la adicción de tus besos, fue la razón de mi deorden fueron tantas horas pero nunca olvidé lo lindo que fue la primera vez",
+    favoriteLine: "Si me preguntan que me gusta más de ti no me decido, creo que fue la adicción de tus besos, fue la razón de mi desorden fueron tantas horas pero nunca olvidé lo lindo que fue la primera vez",
     lineTimes: [[57.15, 0], [61.3, 12], [64.11, 20], [66.25, 26], [70.6, 32]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Si me preguntan qué es lo que más me gusta de ti, realmente no sabría qué responder. Creo que no podría decidirme por una sola cosa, porque me gusta absolutamente todo de ti. Pero jamás voy a olvidar la primera vez que te besé, los nervios que tenía y esa sensación de que el corazón se me iba a salir del pecho. Definitivamente, es uno de mis recuerdos favoritos contigo.",
     photo: ""
   },
   // ---- Camp 20 ---- (line plays 1:10.22–1:25.30, synced with lyrics)  · note: whole song
@@ -346,7 +346,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/4eA0BFHcxY2C6O1MORav8w",
     favoriteLine: "Le pido a Dios que mis ojos te preste pa que te vea cuando despierte y quizas la cama me sirva de testigo pa que te explique lo que se siente dormir contigo",
     lineTimes: [[70.22, 0], [72.72, 9], [76.08, 15], [80.88, 23]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Le pediría a Dios que por un ratito te prestara mis ojos, para que pudieras verte como yo te veo. Para que entendieras lo hermosa que eres cuando despiertas, cuando apenas estás empezando el día, cuando te estás quedando dormida y en absolutamente todos los momentos que compartimos. Ojalá pudieras sentir, aunque fuera por un instante, todo lo que me haces sentir cuando te miro. ",
     photo: ""
   },
   // ---- Camp 21 ---- (line plays 1:05.28–1:32.70, synced with lyrics)
@@ -361,7 +361,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/6qvCE9WhoF57af6boMwaOz",
     favoriteLine: "Además de ser linda, me cambiaste la vida y la forma de pensar, decir las cosas y malas costumbres que tenía. Y eso es lo que me tiene contento que no puedo callar lo que siento, eres la que me inspira, la que mi alma indica y es por eso que te quiero, que te adoro y cada momento el corazón me grita que eres la dueña de mis sentimientos",
     lineTimes: [[65.28, 0], [67.25, 4], [69.02, 8], [71.51, 16], [74.22, 22], [76.79, 29], [80.87, 36], [83.05, 41], [84.74, 47], [87.41, 56], [90.05, 63]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Además de ser linda, llegaste a cambiarme la vida de maneras que probablemente ni te imaginas. Cambiaste mi forma de pensar, de actuar y hasta algunas costumbres que tenía. Me has enseñado tantas cosas y me has dado unas ganas enormes de ser mejor persona. Eres quien me inspira todos los días, a quien admiro por su fortaleza, su disciplina y su valentía. Y creo que por eso me cuesta tanto guardar lo que siento por ti, porque tengo tantas cosas bonitas que decirte y tantas razones para quererte que simplemente no me alcanzan las palabras. ",
     photo: ""
   },
   // ---- Camp 22 ---- (line plays 0:09.85–0:33.15, synced with lyrics)  · note: whole song
@@ -376,13 +376,13 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/64N5BvavEYBpPoUXglzTQL",
     favoriteLine: "En ti voa' gastar to mis \"te amo\" no me importa el final que tengamos, si el final no es el tiempo sino en quién lo gastamos y contigo quisiera gastarme 3 vidas enteras, ya te di mi corazón haz con el lo que quieras. A ti te doy lo que pidas mi carita linda",
     lineTimes: [[9.85, 0], [13.89, 8], [16.46, 15], [21.73, 27], [26.03, 34], [29.99, 45]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Esta canción me recuerda mucho a cómo me sentía al principio, al miedo que tenía de aventurarme al amor. Pero qué bonito fue darme cuenta de lo rápido que ese miedo se fue convirtiendo en unas ganas inmensas de vivirlo todo contigo. Hoy sé que quiero compartir mi vida contigo, que quisiera gastarme tres vidas enteras a tu lado y que no me alcanzaría el tiempo para darte todos los \"te amo\" que tengo guardados. Y aunque espero que seamos capaces de construir algo que dure toda la vida, también tengo claro que quiero disfrutar cada segundo de este camino contigo. Al final, ya tienes mi corazón, mi carita linda, y puedes hacer con él lo que quieras.",
     photo: ""
   },
   // ---- Camp 23 ---- (line plays 0:12.05–0:29.86, synced with lyrics)  · note: whole song
   {
     title: "911", artist: "Feid, Nacho",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "4.300 m",
     stamp: "☄️",
     cover: "",
@@ -391,13 +391,13 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/1denQBP7H6fh9BXaTIgvQy",
     favoriteLine: "Dicen que el amor solo llega una vez, y yo se que contigo lo encontré, eres todo lo que un día quise tener. Tu cuerpo, tu carita y tu forma de ser",
     lineTimes: [[12.05, 0], [16.89, 8], [21.47, 15], [25.66, 23], [28.67, 28]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Yo sé que contigo encontré el amor. Eres todo lo que alguna vez quise tener, incluso esas cosas que ni siquiera sabía que estaba buscando. Me encantas de todas las maneras posibles: tu carita, tu cuerpo, tu forma de ser y hasta esos pequeños detalles que quizás tú no notas, pero que a mí me tienen completamente enamorada.",
     photo: ""
   },
   // ---- Camp 24 ---- (line plays 1:59.94–2:22.41, synced with lyrics)  · note: whole song
   {
     title: "Para Siempre", artist: "Kany García",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "Cuando ya imaginaba un futuro contigo",
     altitude: "4.450 m",
     stamp: "🌕",
     cover: "",
@@ -406,13 +406,13 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/2hut8CKkX5obUCgsbp3RHb",
     favoriteLine: "Déjame abrazarte para siempre, déjame besarte a mi manera, agarrar tu mano donde sea, porque yo he nacido pa quererte. Yo quiero ser tu compañera y solo sumar a tu vida",
     lineTimes: [[119.94, 0], [122.96, 4], [125.85, 9], [128.79, 14], [133.21, 20], [135.41, 25]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Quiero abrazarte y besarte toda la vida, agarrar tu mano donde sea y no dejar de buscar cualquier excusa para estar cerquita de ti. Siento que nací para quererte, pero, sobre todo, quiero ser tu compañera. Quiero acompañarte en tu vida, compartir contigo todo lo bonito que venga y procurar que mi presencia siempre sea algo bueno para ti. Quiero sumarte, hacerte feliz y que nunca sientas que tenerme a tu lado te resta algo. Y, como siempre, si algún día tenerme en tu vida deja de sumar a la tuya, quiero que tengas la libertad de soltarme.",
     photo: ""
   },
   // ---- Camp 25 ---- (line plays 2:33.29–3:18.48, synced with lyrics)  · note: whole song
   {
     title: "Tanto", artist: "Jesse & Joy, Luis Fonsi",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "Ya te amaba con locura",
     altitude: "4.600 m",
     stamp: "🏔️",
     cover: "",
@@ -421,13 +421,13 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/3bCuNSiaBHqxdevMYEnGpe",
     favoriteLine: "Te amo tanto, tanto que no sé explicarlo, tanto que hasta yo me espanto solo de pensar, que te amo tanto, tanto que me siento tonta, tonta que me duela tanto cuando tu no estás, tanto y para que imagines cuanto, cuenta todas las estrellas, súmale todas mis pecas y cuando creas que ya se acerca súmale una más",
     lineTimes: [[153.29, 0], [156.36, 3], [159.55, 8], [165.59, 17], [169.45, 21], [172.92, 26], [179.99, 35], [182.85, 36], [186.23, 41], [189.72, 45], [192.75, 49]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Creo que esta es la mejor manera que he encontrado de explicarte cuánto te amo, porque por más que lo intente, nunca consigo encontrar palabras suficientes. Te amo tanto que a veces ni yo misma sé qué hacer con todo lo que siento por ti. Así que, cuando quieras imaginar cuánto te amo, cuenta todas las estrellas, súmale todas mis pecas y, cuando creas que ya te acercaste a la respuesta, súmale una más. Y así, quizás, puedas hacerte una pequeña idea.",
     photo: ""
   },
   // ---- Camp 26 ---- (line plays 0:48.66–1:07.22, synced with lyrics)
   {
     title: "The First Time", artist: "Damiano David",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "La primera vez que te vi en administración ",
     altitude: "4.750 m",
     stamp: "💜",
     cover: "",
@@ -436,7 +436,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/2t4RCWbICUqhPKVQeA7VPq",
     favoriteLine: "Nothing could ever compare a kiss, a touch, a song that made me cry and all the drugs I've done, they never got me higher than the first time we met, there's Nothing like the first time we met",
     lineTimes: [[48.66, 0], [52.21, 4], [55.73, 14], [59.63, 25], [62.56, 31]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "No importa cuántas cosas bonitas haya vivido, cuántos momentos especiales haya tenido o cuántas canciones me hayan hecho sentir algo, nada se compara con lo que sentí la primera vez que te vi. Hay algo de ese primer encuentro que nunca voy a poder explicar del todo, pero que recuerdo con muchísimo cariño.Y ahora que miro hacia atrás, no puedo evitar sonreír al pensar que todo empezó ese día.",
     photo: ""
   }
 ];
@@ -502,18 +502,18 @@ const CONSTELLATION = [
 
 /* "Open when…" letters — unlocked at the summit. */
 const LETTERS = [
-  { openWhen: "Ábrela cuando me extrañes", text: "[...]" },
-  { openWhen: "Ábrela cuando tengas un mal día", text: "[...]" },
-  { openWhen: "Ábrela cuando no puedas dormir", text: "[...]" },
+  { openWhen: "Ábrela cuando me extrañes", text: "Amor mío:\n\nSi estás leyendo esto, probablemente me estés extrañando un poquito, y ojalá pudiera aparecer mágicamente a tu lado para darte todos los besitos y abrazos que quisiera darte.\n\nQuiero que sepas que yo también te extraño, incluso si hace poquito nos vimos. A veces simplemente quisiera detener el tiempo un ratito más cuando estoy contigo, quedarme abrazándote y no tener que despedirme todavía.\n\nPero mientras llega el momento de volver a vernos, quiero que recuerdes que hay una personita (obviamente yo) que piensa en ti muchísimo, que sonríe cuando se acuerda de tus ocurrencias y que siempre encuentra alguna manera de tenerte presente durante el día.\n\nOjalá pudiera teletransportarme para darte un abrazo pero sigo sin aprender a hacerlo. Por ahora, te toca conformarte con esta carta y recordar que tengo muchísimas ganas de volver a tenerte cerquita.\n\nTe amo y te extraño." },
+  { openWhen: "Ábrela cuando tengas un mal día", text: "Mi amor:\n\nPrimero que todo, quiero que sepas que está bien tener días malos, que no tienes que estar feliz todo el tiempo y que tampoco tienes que poder con todo siempre. No sé exactamente qué pudo haber pasado hoy, qué cosas te estarán dando vueltas por la cabeza o qué tan difícil habrá sido tu día, pero quiero recordarte que no estás sola y que puedes contar conmigo.\n\nOjalá pudiera quitarte todo eso que te está haciendo sentir mal, pero sé que no siempre puedo hacerlo. Así que, mientras pasa, quiero acompañarte. Si necesitas hablar, te escucho, si necesitas llorar, te abrazo y si simplemente necesitas que esté contigo sin decir nada, también puedo hacerlo.\n\nNo permitas que un día malo te haga olvidar lo increíble que eres, incluso en esos momentos en los que a ti misma te cuesta verlo. Yo sigo viendo en ti a esa mujer maravillosa de la que estoy tan enamorada. Quiero que tengas presente que te amo en tus días buenos, en los difíciles y en todos los que hay en medio.\n\nTe mando un abrazo enorme. Ojalá pudiera dártelo en persona, pero mientras tanto, espero que estas palabritas te recuerden cuánto te amo y que siempre tienes un lugar seguro conmigo." },
+  { openWhen: "Ábrela cuando no puedas dormir", text: "Mi niña bonita:\n\nEstoy segura que no puedes dormir porque me extrañas, seguro no hay mil cosas más importantes por las que no puedes dormir jejeje. No, pues nada, ¿qué te puedo decir, amor? Que cuentes ovejas, que medites, que te tomes una agüita… Mentiras.\n\nSi pudiera, estaría ahí contigo, abrazándote, dándote besitos en la frente y haciéndote compañía hasta que te quedaras dormida. Aunque probablemente terminaría molestándote un poquito antes de dejarte descansar.\n\nPero, hablando en serio, quiero que por un ratito dejes de pensar en todo lo que tienes pendiente, en las cosas que te preocupan y en todo lo que pueda estar dando vueltas por tu cabecita. No tienes que resolverlo todo esta noche, mi amor. Mañana habrá tiempo para eso.\n\nPor ahora, quiero que cierres esos ojitos, te acomodes y te imagines que estoy ahí, abrazándote muy fuerte. Espero que puedas descansar rico, que tengas sueños bonitos y que mañana despiertes sintiéndote mucho mejor.\n\nY si todavía no puedes dormir, recuerda que hay alguien que te ama muchísimo y que probablemente también quisiera estar despierta un ratito más solo para seguir hablando contigo.\n\nBuenas noches, mi amor. Te amoooo" },
   { openWhen: "Ábrela antes de nuestra primera montaña juntos", text: "[...]" },
 ];
 
 /* Bucket list of adventures (she can tick them off). */
 const ADVENTURES = [
-  "[Subir a ... al amanecer]",
-  "[Maratón de Hora de Aventura con ...]",
-  "[Ver la nueva de Spider-Man en el cine]",
-  "[Acampar bajo las estrellas]",
+  "Tejer crochet",
+  "Ir a las zarzas ",
+  "Viajar a la Patagonia",
+  "Subir un Volcán ",
 ];
 
 /* Ticket for the first adventure (final prize, downloadable as an image). */
