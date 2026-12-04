@@ -67,7 +67,7 @@ const SONGS = [
   // ---- Camp 2 ---- (line plays 0:12.35–0:22.73, synced with lyrics)
   {
     title: "Para Que Nadie Se Entere", artist: "Morat",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "1.150 m",
     stamp: "🌲",
     cover: "",
@@ -82,7 +82,7 @@ const SONGS = [
   // ---- Camp 3 ---- (line plays 0:49.58–1:11.05, synced with lyrics)
   {
     title: "Simplemente Pasan", artist: "Morat, Cami",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "1.300 m",
     stamp: "🍄",
     cover: "",
@@ -97,7 +97,7 @@ const SONGS = [
   // ---- Camp 4 ---- (line plays 0:18.52–0:32.68, synced with lyrics)  · note: whole song
   {
     title: "Cosas Que No Te Dije", artist: "Saiko",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "1.450 m",
     stamp: "🔥",
     cover: "",
@@ -112,7 +112,7 @@ const SONGS = [
   // ---- Camp 5 ---- (line plays 0:09.74–0:28.46, synced with lyrics)  · note: really the whole song
   {
     title: "Aprender a Quererte", artist: "Morat",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "1.600 m",
     stamp: "🧭",
     cover: "",
@@ -127,7 +127,7 @@ const SONGS = [
   // ---- Camp 6 ---- (line plays 0:46.09–0:57.88, synced with lyrics)
   {
     title: "Hablar de Ti", artist: "Gepe",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "1.750 m",
     stamp: "🦇",
     cover: "",
@@ -142,7 +142,7 @@ const SONGS = [
   // ---- Camp 7 ---- (line plays 1:35.93–1:47.03, synced with lyrics)  · note: not sure
   {
     title: "Espacio Sideral", artist: "Jesse & Joy",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "1.900 m",
     stamp: "🕸️",
     cover: "",
@@ -151,13 +151,13 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/3OIoy3TNU7CL5PTaHOGmbR",
     favoriteLine: "Me siento tan normal, tan frágil, tan real, me elevas al espacio sideral",
     lineTimes: [[95.93, 0], [98.78, 4], [101.55, 8]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Contigo me siento tan normal, tan frágil y tan real. Me haces sentir que puedo bajar todas mis defensas, dejar de esconder cualquier parte de mí y mostrarme tal como soy, con el corazón completamente al descubierto. Y, aun así, tienes esa capacidad de hacerme sentir que puedo tocar el cielo, que puedo llegar a lugares que jamás imaginé.",
     photo: ""
   },
   // ---- Camp 8 ---- (line plays 1:21.23–1:25.58, synced with lyrics)
   {
     title: "EAVEMARÍA", artist: "Nanpa Básico, Camilo",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "2.050 m",
     stamp: "🌙",
     cover: "",
@@ -172,7 +172,7 @@ const SONGS = [
   // ---- Camp 9 ---- (line plays 0:30.29–0:57.59, synced with lyrics)
   {
     title: "El Cisne", artist: "Camilo",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "2.200 m",
     stamp: "🎸",
     cover: "",
@@ -187,7 +187,7 @@ const SONGS = [
   // ---- Camp 10 ---- (line plays 1:42.17–1:48.53, synced with lyrics)  · note: whole song
   {
     title: "A VOS", artist: "Milo J",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "2.350 m",
     stamp: "⭐",
     cover: "",
@@ -202,7 +202,7 @@ const SONGS = [
   // ---- Camp 11 ---- (line plays 2:10.63–2:37.08, synced with lyrics)
   {
     title: "Corazón", artist: "Danny Ocean",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "2.500 m",
     stamp: "🗺️",
     cover: "",
@@ -217,7 +217,7 @@ const SONGS = [
   // ---- Camp 12 ---- (line plays 0:43.86–0:51.23, synced with lyrics)  · note: whole song
   {
     title: "Es Por Ti", artist: "Juanes",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "2.650 m",
     stamp: "🎒",
     cover: "",
@@ -232,7 +232,7 @@ const SONGS = [
   // ---- Camp 13 ---- (line plays 1:13.46–1:35.74, synced with lyrics)  · note: whole song
   {
     title: "Donde Nadie Pueda Ir", artist: "Manuel Medrano",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "2.800 m",
     stamp: "🌧️",
     cover: "",
@@ -247,7 +247,7 @@ const SONGS = [
   // ---- Camp 14 ---- (line plays 0:27.05–0:47.57, synced with lyrics)  · note: whole song
   {
     title: "Desde Que Te Tengo", artist: "Carín León",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "2.950 m",
     stamp: "🌄",
     cover: "",
@@ -262,7 +262,7 @@ const SONGS = [
   // ---- Camp 15 ---- (line plays 0:57.35–1:19.52, synced with lyrics)
   {
     title: "Hecha Pa' Mí", artist: "Grupo Frontera",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "3.100 m",
     stamp: "🦉",
     cover: "",
@@ -277,7 +277,7 @@ const SONGS = [
   // ---- Camp 16 ---- (line plays 1:02.42–1:24.96, synced with lyrics)  · note: whole song?
   {
     title: "Tú de Qué Vas", artist: "Franco De Vita",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "3.250 m",
     stamp: "🕷️",
     cover: "",
@@ -292,7 +292,7 @@ const SONGS = [
   // ---- Camp 17 ---- (line plays 0:00.34–0:19.02, synced with lyrics)  · note: whole song?
   {
     title: "Tengo Ganas", artist: "Andrés Cepeda",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "3.400 m",
     stamp: "🌌",
     cover: "",
@@ -307,7 +307,7 @@ const SONGS = [
   // ---- Camp 18 ---- (line plays 3:01.77–3:20.25, synced with lyrics)  · note: whole song
   {
     title: "Make You Feel My Love", artist: "Adele",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "3.550 m",
     stamp: "🎧",
     cover: "",
@@ -322,7 +322,7 @@ const SONGS = [
   // ---- Camp 19 ---- (line plays 0:57.15–1:13.04, synced with lyrics)
   {
     title: "DesOrden", artist: "Alleh",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "3.700 m",
     stamp: "🪨",
     cover: "",
@@ -337,7 +337,7 @@ const SONGS = [
   // ---- Camp 20 ---- (line plays 1:10.22–1:25.30, synced with lyrics)  · note: whole song
   {
     title: "Baúl de los Recuerdos, Part 1", artist: "Kapo, Yandel",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "3.850 m",
     stamp: "❄️",
     cover: "",
@@ -352,7 +352,7 @@ const SONGS = [
   // ---- Camp 21 ---- (line plays 1:05.28–1:32.70, synced with lyrics)
   {
     title: "Vivo en el Limbo", artist: "Kaleth Morales, Andrés Herrera",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "4.000 m",
     stamp: "🌋",
     cover: "",
@@ -367,7 +367,7 @@ const SONGS = [
   // ---- Camp 22 ---- (line plays 0:09.85–0:33.15, synced with lyrics)  · note: whole song
   {
     title: "carita linda ;)", artist: "Alleh",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "4.150 m",
     stamp: "🧗",
     cover: "",
@@ -450,27 +450,27 @@ const BONUS_SONGS = [
   // ---- Bonus track 1 ---- (line plays 1:39.43–1:55.10, synced with lyrics)
   {
     title: "Morfina", artist: "HUMBE",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     cover: "",
     audio: "", startSeconds: 99.43, endSeconds: 115.1,
     deezer: "https://www.deezer.com/track/3638513312",
     spotify: "https://open.spotify.com/track/0zLr0KLp3KUKGRBzgsrVK2",
-    favoriteLine: "Te amará mi alma cuando mi cabeza deje de pensar, cuando no haya tiempo y este corazón deje de palpitar",
+    favoriteLine: "Y es verdad, Te amará mi alma cuando mi cabeza deje de pensar, cuando no haya tiempo y este corazón deje de palpitar",
     lineTimes: [[99.43, 0], [108.1, 10]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Porque si hay algo de lo que no tengo dudas es de que te amo con todo lo que soy. Y no hablo solamente de lo que siento hoy, ni de lo bonito que es tenerte en mi vida en este momento. Hablo de algo que siento mucho más profundo, algo que no depende de un día, de una circunstancia o de lo que pueda pasar. ",
     photo: ""
   },
   // ---- Bonus track 2 ---- (line plays 0:29.17–0:55.66, synced with lyrics)
   {
     title: "Cuando Estamos Solas", artist: "Jesse & Joy",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     cover: "",
     audio: "", startSeconds: 29.17, endSeconds: 55.66,
     deezer: "https://www.deezer.com/track/3025973601",
     spotify: "https://open.spotify.com/track/36E5cnvLlDtNJTvfhDi5ZX",
     favoriteLine: "Cuando estamos solas, solitas las dos, ve el reloj y se van los días. Cuando estamos solas, ya no somos dos, tú, tú me elevas donde sé que me llevas y eso no se oculta",
     lineTimes: [[29.17, 0], [33.13, 6], [37.12, 14], [41.74, 21], [48.66, 30]], // [line start (s), index of its first word]
-    why: "[Por qué me recuerda a ti]",
+    why: "Me encanta cómo se me olvida el mundo cuando estoy contigo. Cómo podemos pasar horas juntas y sentir que apenas han pasado unos minutos. Me gusta que no necesitemos hacer nada extraordinario para que un momento se vuelva especial, porque basta con tenerte cerquita, hablar de cualquier cosa, reírnos o simplemente disfrutar de estar juntas. No sé exactamente cómo lo haces, pero tienes esa capacidad de hacer que el tiempo pase volando y que, cuando estamos juntas, lo único que quiera sea que se detenga un poquito.",
     photo: ""
   },
 ];
