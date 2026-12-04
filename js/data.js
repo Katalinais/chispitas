@@ -386,7 +386,7 @@ const SONGS = [
   // ---- Camp 23 ---- (line plays 0:12.05–0:29.86, synced with lyrics)  · note: whole song
   {
     title: "911", artist: "Feid, Nacho",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "",
     altitude: "4.300 m",
     stamp: "☄️",
     cover: "",
@@ -401,7 +401,7 @@ const SONGS = [
   // ---- Camp 24 ---- (line plays 1:59.94–2:22.41, synced with lyrics)  · note: whole song
   {
     title: "Para Siempre", artist: "Kany García",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "Cuando ya imaginaba un futuro contigo",
     altitude: "4.450 m",
     stamp: "🌕",
     cover: "",
@@ -416,7 +416,7 @@ const SONGS = [
   // ---- Camp 25 ---- (line plays 2:33.29–3:18.48, synced with lyrics)  · note: whole song
   {
     title: "Tanto", artist: "Jesse & Joy, Luis Fonsi",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "Ya te amaba con locura",
     altitude: "4.600 m",
     stamp: "🏔️",
     cover: "",
@@ -431,7 +431,7 @@ const SONGS = [
   // ---- Camp 26 ---- (line plays 0:48.66–1:07.22, synced with lyrics)
   {
     title: "The First Time", artist: "Damiano David",
-    moment: "[Cuándo / qué estaba pasando]",
+    moment: "La primera vez que te vi en administración ",
     altitude: "4.750 m",
     stamp: "💜",
     cover: "",
