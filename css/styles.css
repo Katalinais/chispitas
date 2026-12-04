@@ -279,11 +279,11 @@ html.js:not(.reduced) .deco.sway.on { animation: deco-sway 4.5s ease-in-out var(
 
 .signpost { width: 0; height: 0; }
 .signpost::before { /* the post */
-  content: ""; position: absolute; left: -2.5px; bottom: 0; width: 5px; height: 46px; border-radius: 2px;
+  content: ""; position: absolute; left: -2.5px; bottom: 0; width: 5px; height: 40px; border-radius: 2px;
   background: linear-gradient(90deg, #6b4a3a, #4a3128);
 }
 .sign-board {
-  position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%) rotate(var(--tilt, 0deg));
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%) rotate(var(--tilt, 0deg));
   display: block; white-space: nowrap; padding: 4px 10px 3px; border-radius: 5px;
   background: linear-gradient(180deg, #8a5f45, #6b4a3a); border: 1.5px solid #4a3128;
   font: 700 1.05rem/1 var(--f-hand); color: var(--paper); text-align: center;

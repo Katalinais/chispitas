@@ -390,7 +390,14 @@ function checkReset() {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout).catch(() => {});
   window.addEventListener("load", relayout);
   let rt;
-  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(relayout, 150); });
+  const soon = () => { clearTimeout(rt); rt = setTimeout(relayout, 150); };
+  window.addEventListener("resize", soon);
+  // Cards change height after the first layout (fonts, Deezer previews, players, photos…):
+  // redraw the trail and its scenery whenever any stop resizes.
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(soon);
+    U.$$("#stops > .stop").forEach((s) => ro.observe(s));
+  }
 
   // Unlock audio on the first tap anywhere
   document.addEventListener("pointerdown", () => Sfx.unlock(), { once: true });

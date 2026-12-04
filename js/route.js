@@ -514,7 +514,8 @@ const Decor = (() => {
       if (i > 0) {
         const prev = rects[i - 1];
         const gapTop = prev.y + prev.h, gapBot = q.y;
-        const ground = gapTop + (gapBot - gapTop) * 0.62;
+        // everything stands just above the next card, so the tall signpost never reaches the card above
+        const ground = gapBot - 6;
         const px = pts[i + 1][0];
         const dir = mobile ? (px < w / 2 ? 1 : -1) : (px < w / 2 ? -1 : 1);
         const signX = px + dir * (mobile ? 46 : 62);
@@ -530,7 +531,7 @@ const Decor = (() => {
                            : [px < w / 2 ? px + 40 : px - 280, px < w / 2 ? px + 280 : px - 40];
         const names = Array.from({ length: count }, () => pick(r, zone.gap));
         if (i !== treeAt || !mobile) html += cluster(names, far[0], far[1], ground, `g${i}`, r);
-        html += floaters(zname, Math.max(0, Math.min(far[0], far[1])), Math.min(w - 20, Math.max(far[0], far[1])), gapTop + 6, ground - 30, mobile ? 3 : 4, `g${i}`, r);
+        html += floaters(zname, Math.max(0, Math.min(far[0], far[1])), Math.min(w - 20, Math.max(far[0], far[1])), gapTop + 10, Math.max(gapTop + 12, ground - 44), mobile ? 3 : 4, `g${i}`, r);
       }
 
       // 2) Desktop: a small floating island with a scene in the empty half beside each camp
