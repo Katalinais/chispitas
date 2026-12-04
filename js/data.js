@@ -203,18 +203,18 @@ const SONGS = [
     why: "Esta canción entera es para ti, pero hay algo que tengo clarísimo, mi amor, y es que si algún día dejo de hacerte bien, quiero que tengas la libertad de soltarme. Mi amor por ti es muchísimo más grande que cualquier capricho de querer tenerte a mi lado. Así que enójate conmigo, rétame, dime cuando me equivoque y nunca sientas que tienes que guardarte algo para no hacerme sentir mal. Quiero que podamos hablar incluso de las cosas difíciles y aprender de ellas. Pero si algún día, después de intentarlo, sientes que estar conmigo te hace más daño que bien, suéltame. Porque, por encima de mis ganas inmensas de estar contigo, siempre va a estar mi deseo de verte bien y feliz.",
     photo: ""
   },
-  // ---- Camp 11 ---- (line plays 2:29.46–2:37.08, synced with lyrics)
+  // ---- Camp 11 ---- (line plays 2:10.63–2:37.08, synced with lyrics)
   {
     title: "Corazón", artist: "Danny Ocean",
     moment: "[Cuándo / qué estaba pasando]",
     altitude: "2.500 m",
     stamp: "🗺️",
     cover: "",
-    audio: "", startSeconds: 149.46, endSeconds: 157.08,
+    audio: "", startSeconds: 130.63, endSeconds: 157.08,
     deezer: "https://www.deezer.com/track/3486464711",
     spotify: "https://open.spotify.com/track/29CqIhaoPStcIs4mk7T0lv",
     favoriteLine: "¿Y ahora cómo te digo que me enamoré? De tu piel, de tu boca, de cómo hablas, de tus cosas, De cómo esquivas los Te Quiero, tú me encantas porque estás loca, De tu voz, de tus miedos, de tus victorias y tus derrotas. Fue tan fácil para ti enamorarme con tu corazón",
-    lineTimes: [[149.46, 0], [151.65, 5]], // [line start (s), index of its first word]
+    lineTimes: [[130.63, 0], [135.22, 8], [137.42, 14], [139.88, 20], [142.21, 26], [144.76, 32], [146.65, 38], [149.46, 44], [151.65, 49]], // [line start (s), index of its first word]
     why: "Al final, fue increíblemente fácil enamorarme de tu corazón. De tu manera de actuar ante las cosas, de los sentimientos que te mueven, de lo sensible que eres, de lo mucho que te importa todo y hasta de lo irritable que puedes llegar a ser. Me enamoré de esa forma tan tuya de sentir las cosas y de cada pequeño detalle que te hace ser tú,",
     photo: ""
   },
