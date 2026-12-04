@@ -18,9 +18,9 @@ const CONFIG = {
   // Note at the start of the trail explaining what the route is.
   routeIntro: "Este camino está hecho con todas las canciones que, en los diferentes momentos de nuestra historia, me hicieron pensar en ti. Cada campamento es una de ellas: lo que estaba pasando en ese momento, la frase que no me podía sacar de la cabeza y por qué me recuerda a ti. Súbelo sin prisa, que vamos juntas hasta la cumbre.",
   summitAltitude: "5.200 m",               // altitude shown at the summit on the altimeter
-  finalMessage: "[Mensaje final. Aparece letra por letra en la cumbre, así que puede ser de dos o tres frases.]",
+  finalMessage: "Llegaste hasta la cima como siempre, amor mío. Y si hay algo que quiero que te lleves de aquí, es que, sin importar cuántas montañas nos queden por escalar, no se me ocurre alguien con quien quisiera recorrerlas más que contigo.",
   // Secret message shown after finding the 5 little spiders.
-  spiderSecretMessage: "[Mensaje secreto: encontraste todas las arañitas. Tu sentido arácnido es real.]",
+  spiderSecretMessage: "¡Lo lograste! Sabía que tarde o temprano encontrarías hasta el último rinconcito de esta página. Parece que tu sentido arácnido es real, pero hay algo que espero que nunca dejes de encontrar: todas las pequeñas formas en las que te puedo amar. ",
   // Initials inside the constellation heart. "AB + BC" (shared middle letter) animates:
   // the two shared letters slide together and merge into one → "A B C".
   initials: "LK + KJ",
