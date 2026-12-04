@@ -395,7 +395,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/1denQBP7H6fh9BXaTIgvQy",
     favoriteLine: "Dicen que el amor solo llega una vez, y yo se que contigo lo encontré, eres todo lo que un día quise tener. Tu cuerpo, tu carita y tu forma de ser",
     lineTimes: [[12.05, 0], [16.89, 8], [21.47, 15], [25.66, 23], [28.67, 28]], // [line start (s), index of its first word]
-    why: "Yo sé que contigo encontré el amor, definitivamente eres todo lo que un día quise tener y mejor de lo que en algún momento pude imaginar ",
+    why: "Yo sé que contigo encontré el amor. Eres todo lo que alguna vez quise tener, incluso esas cosas que ni siquiera sabía que estaba buscando. Me encantas de todas las maneras posibles: tu carita, tu cuerpo, tu forma de ser y hasta esos pequeños detalles que quizás tú no notas, pero que a mí me tienen completamente enamorada.",
     photo: ""
   },
   // ---- Camp 24 ---- (line plays 1:59.94–2:22.41, synced with lyrics)  · note: whole song
@@ -410,7 +410,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/2hut8CKkX5obUCgsbp3RHb",
     favoriteLine: "Déjame abrazarte para siempre, déjame besarte a mi manera, agarrar tu mano donde sea, porque yo he nacido pa quererte. Yo quiero ser tu compañera y solo sumar a tu vida",
     lineTimes: [[119.94, 0], [122.96, 4], [125.85, 9], [128.79, 14], [133.21, 20], [135.41, 25]], // [line start (s), index of its first word]
-    why: "Quiero poder abrazarte y besarte toda la vida, poder agarrar tu mano donde sea, porque siento que nací para quererte, pero lo que más quiero realmente es acompañarte en tu vida y sumarle a ella, como siempre si en algún momento deja de ser así suéltame",
+    why: "Quiero abrazarte y besarte toda la vida, agarrar tu mano donde sea y no dejar de buscar cualquier excusa para estar cerquita de ti. Siento que nací para quererte, pero, sobre todo, quiero ser tu compañera. Quiero acompañarte en tu vida, compartir contigo todo lo bonito que venga y procurar que mi presencia siempre sea algo bueno para ti. Quiero sumarte, hacerte feliz y que nunca sientas que tenerme a tu lado te resta algo. Y, como siempre, si algún día tenerme en tu vida deja de sumar a la tuya, quiero que tengas la libertad de soltarme.",
     photo: ""
   },
   // ---- Camp 25 ---- (line plays 2:33.29–3:18.48, synced with lyrics)  · note: whole song
@@ -425,7 +425,7 @@ const SONGS = [
     spotify: "https://open.spotify.com/track/3bCuNSiaBHqxdevMYEnGpe",
     favoriteLine: "Te amo tanto, tanto que no sé explicarlo, tanto que hasta yo me espanto solo de pensar, que te amo tanto, tanto que me siento tonta, tonta que me duela tanto cuando tu no estás, tanto y para que imagines cuanto, cuenta todas las estrellas, súmale todas mis pecas y cuando creas que ya se acerca súmale una más",
     lineTimes: [[153.29, 0], [156.36, 3], [159.55, 8], [165.59, 17], [169.45, 21], [172.92, 26], [179.99, 35], [182.85, 36], [186.23, 41], [189.72, 45], [192.75, 49]], // [line start (s), index of its first word]
-    why: "Esta es la mejor manera de explicar cuanto te amo, no lo puedo explicar mejor, siempre que quieras imaginar cuánto te amo, cuenta todas las estrellas, súmale todas mis pecas y cuando creas que ya se acerca súmale una más ",
+    why: "Creo que esta es la mejor manera que he encontrado de explicarte cuánto te amo, porque por más que lo intente, nunca consigo encontrar palabras suficientes. Te amo tanto que a veces ni yo misma sé qué hacer con todo lo que siento por ti. Así que, cuando quieras imaginar cuánto te amo, cuenta todas las estrellas, súmale todas mis pecas y, cuando creas que ya te acercaste a la respuesta, súmale una más. Y así, quizás, puedas hacerte una pequeña idea.",
     photo: ""
   },
   // ---- Camp 26 ---- (line plays 0:48.66–1:07.22, synced with lyrics)
@@ -514,18 +514,18 @@ const PLACES = [
 
 /* "Open when…" letters — unlocked after the yes. */
 const LETTERS = [
-  { openWhen: "Ábrela cuando me extrañes", text: "[...]" },
-  { openWhen: "Ábrela cuando tengas un mal día", text: "[...]" },
-  { openWhen: "Ábrela cuando no puedas dormir", text: "[...]" },
+  { openWhen: "Ábrela cuando me extrañes", text: "Amor mío:\n\nSi estás leyendo esto, probablemente me estés extrañando un poquito, y ojalá pudiera aparecer mágicamente a tu lado para darte todos los besitos y abrazos que quisiera darte.\n\nQuiero que sepas que yo también te extraño, incluso si hace poquito nos vimos. A veces simplemente quisiera detener el tiempo un ratito más cuando estoy contigo, quedarme abrazándote y no tener que despedirme todavía.\n\nPero mientras llega el momento de volver a vernos, quiero que recuerdes que hay una personita (obviamente yo) que piensa en ti muchísimo, que sonríe cuando se acuerda de tus ocurrencias y que siempre encuentra alguna manera de tenerte presente durante el día.\n\nOjalá pudiera teletransportarme para darte un abrazo pero sigo sin aprender a hacerlo. Por ahora, te toca conformarte con esta carta y recordar que tengo muchísimas ganas de volver a tenerte cerquita.\n\nTe amo y te extraño." },
+  { openWhen: "Ábrela cuando tengas un mal día", text: "Mi amor:\n\nPrimero que todo, quiero que sepas que está bien tener días malos, que no tienes que estar feliz todo el tiempo y que tampoco tienes que poder con todo siempre. No sé exactamente qué pudo haber pasado hoy, qué cosas te estarán dando vueltas por la cabeza o qué tan difícil habrá sido tu día, pero quiero recordarte que no estás sola y que puedes contar conmigo.\n\nOjalá pudiera quitarte todo eso que te está haciendo sentir mal, pero sé que no siempre puedo hacerlo. Así que, mientras pasa, quiero acompañarte. Si necesitas hablar, te escucho, si necesitas llorar, te abrazo y si simplemente necesitas que esté contigo sin decir nada, también puedo hacerlo.\n\nNo permitas que un día malo te haga olvidar lo increíble que eres, incluso en esos momentos en los que a ti misma te cuesta verlo. Yo sigo viendo en ti a esa mujer maravillosa de la que estoy tan enamorada. Quiero que tengas presente que te amo en tus días buenos, en los difíciles y en todos los que hay en medio.\n\nTe mando un abrazo enorme. Ojalá pudiera dártelo en persona, pero mientras tanto, espero que estas palabritas te recuerden cuánto te amo y que siempre tienes un lugar seguro conmigo." },
+  { openWhen: "Ábrela cuando no puedas dormir", text: "Mi niña bonita:\n\nEstoy segura que no puedes dormir porque me extrañas, seguro no hay mil cosas más importantes por las que no puedes dormir jejeje. No, pues nada, ¿qué te puedo decir, amor? Que cuentes ovejas, que medites, que te tomes una agüita… Mentiras.\n\nSi pudiera, estaría ahí contigo, abrazándote, dándote besitos en la frente y haciéndote compañía hasta que te quedaras dormida. Aunque probablemente terminaría molestándote un poquito antes de dejarte descansar.\n\nPero, hablando en serio, quiero que por un ratito dejes de pensar en todo lo que tienes pendiente, en las cosas que te preocupan y en todo lo que pueda estar dando vueltas por tu cabecita. No tienes que resolverlo todo esta noche, mi amor. Mañana habrá tiempo para eso.\n\nPor ahora, quiero que cierres esos ojitos, te acomodes y te imagines que estoy ahí, abrazándote muy fuerte. Espero que puedas descansar rico, que tengas sueños bonitos y que mañana despiertes sintiéndote mucho mejor.\n\nY si todavía no puedes dormir, recuerda que hay alguien que te ama muchísimo y que probablemente también quisiera estar despierta un ratito más solo para seguir hablando contigo.\n\nBuenas noches, mi amor. Te amoooo" },
   { openWhen: "Ábrela antes de nuestra primera montaña juntos", text: "[...]" },
 ];
 
 /* Bucket list of adventures (she can tick them off). */
 const ADVENTURES = [
-  "[Subir a ... al amanecer]",
-  "[Maratón de Hora de Aventura con ...]",
-  "[Ver la nueva de Spider-Man en el cine]",
-  "[Acampar bajo las estrellas]",
+  "Tejer crochet",
+  "Ir a las zarzas ",
+  "Viajar a la Patagonia",
+  "Subir un Volcán ",
 ];
 
 /* Ticket for the first adventure (final prize, downloadable as an image). */
