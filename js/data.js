@@ -520,9 +520,9 @@ const ADVENTURES = [
 
 /* Ticket for the first adventure (final prize, downloadable as an image). */
 const TICKET = {
-  destination: "[Primera aventura juntos]",
-  date: "[Cuando tú digas]",
-  includes: "[Ej: termo de chocolate, playlist y yo]",
+  destination: "A donde tú quieras",
+  date: "Cuando tú quieras",
+  includes: "",
 };
 
 
