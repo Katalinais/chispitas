@@ -159,8 +159,8 @@ const Player = (() => {
   const spId = (i) => (sdkOk && !ownAudio(i) ? SpotifySDK.trackId(TRACKS[i].spotify) : null);
   const isPreview = (i) => !ownAudio(i) && !spId(i);
   const hasAudio = (i) => typeof i === "number" && TRACKS[i] && (U.has(srcOf(i)) || !!spId(i)) && !errored.has(i);
-  // Bonus tracks only join the radio after the yes
-  const listed = () => TRACKS.map((c, i) => i).filter((i) => !isBonus(i) || App.isYes());
+  // Bonus tracks only join the radio once the summit is reached
+  const listed = () => TRACKS.map((c, i) => i).filter((i) => !isBonus(i) || App.unlocked());
   const playable = () => listed().filter(hasAudio);
 
   const fmt = (s) => {
@@ -268,13 +268,6 @@ const Player = (() => {
     }
     // Own mp3: start at the line. Deezer preview: only 30 s long, play it from the start.
     switchTo(srcOf(i), ownAudio(i) ? Math.max(0, (Number(TRACKS[i].startSeconds) || 0) - LEAD_IN) : 0, i);
-  }
-
-  function playSpecial(src, startAt) {
-    if (!U.has(src)) return;
-    queueMode = false;
-    if (engine === "sdk") { SpotifySDK.pause(); engine = "audio"; current = null; }
-    switchTo(src, startAt || 0, "special");
   }
 
   function pause() {
@@ -576,7 +569,7 @@ const Player = (() => {
       updateRadio(st);
       document.documentElement.classList.toggle("music-on", st.playing);
     });
-    Bus.on("yes", renderRadio);
+    Bus.on("unlocked", renderRadio);
     loadPreviews();
     // On desktop, if Spotify is configured, songs without an own mp3 play in full from the line
     SpotifySDK.hooks.change = emit;
@@ -585,7 +578,7 @@ const Player = (() => {
   }
 
   return {
-    init, unlock, play, pause, toggle, playSpecial, mountMini, openRadio,
+    init, unlock, play, pause, toggle, mountMini, openRadio,
     setMuted(m) { audio.muted = m; },
     isPlaying: () => state().playing,
   };

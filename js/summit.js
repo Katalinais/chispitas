@@ -1,6 +1,6 @@
 /* =====================================================================
-   summit.js — the summit (letter-by-letter message + the question),
-   the celebration and what unlocks afterwards: letters, bucket list, ticket.
+   summit.js — the summit (letter-by-letter final message), the celebration
+   when she arrives and what unlocks there: letters, bucket list, ticket.
    ===================================================================== */
 
 const Summit = (() => {
@@ -15,12 +15,8 @@ const Summit = (() => {
     typed = true;
     const el = U.$("#summit-message");
     const text = CONFIG.finalMessage || "";
-    const reveal = () => {
-      const q = U.$("#summit-question");
-      q.hidden = false;
-      requestAnimationFrame(() => q.classList.add("show"));
-    };
-    if (App.isYes()) { el.textContent = text; showAfter(false); return; }
+    const reveal = () => unlock();
+    if (App.unlocked()) { el.textContent = text; showAfter(false); return; }
     if (!U.has(text) || U.reducedMotion()) { el.textContent = text; reveal(); return; }
     el.textContent = "";
     el.classList.add("typing");
@@ -42,34 +38,22 @@ const Summit = (() => {
     setTimeout(tick, 400);
   }
 
-  /* ---------- Answers ---------- */
-  function onThink() {
-    const m = U.$("#think-message");
-    m.textContent = CONFIG.thinkMessage || "Tómate tu tiempo 💜";
-    m.hidden = false;
-    m.classList.remove("pop"); void m.offsetWidth; m.classList.add("pop");
-    U.$("#btn-think").textContent = "Sigo explorando 🧭";
-    U.$("#btn-think").onclick = () => U.scrollTo(U.$("#trails").hidden ? "#route" : "#trails");
-  }
-
-  function onYes() {
-    if (!App.isYes()) Store.set("yes", U.todayISO());
-    Bus.emit("yes", true);
-    celebrate();
-    showAfter(true);
-    if (U.has(CONFIG.yesSong)) Player.playSpecial(CONFIG.yesSong, CONFIG.yesSongStartSeconds);
-    setTimeout(() => U.toast("Se desbloquearon cosas en tu mochila 🎒", "✨"), 3200);
+  /* ---------- Arriving: unlock the backpack goodies ---------- */
+  function unlock() {
+    const first = !App.unlocked();
+    if (first) Store.set("summit", U.todayISO());
+    Bus.emit("unlocked", true);
+    if (first) celebrate();
+    showAfter(first);
+    if (first) setTimeout(() => U.toast("Se desbloquearon cosas en tu mochila 🎒", "✨"), 3200);
   }
 
   function showAfter(animate) {
-    const q = U.$("#summit-question");
-    q.hidden = true;
     const after = U.$("#summit-after");
-    U.$("#adventure-date").textContent = U.formatDate(App.yesDate());
     after.hidden = false;
     requestAnimationFrame(() => after.classList.add("show"));
     if (!animate) after.classList.add("instant");
-    U.$("#summit").classList.add("said-yes");
+    U.$("#summit").classList.add("arrived-top");
     Route.showBonus();
     Backpack.refreshBadge();
     setTimeout(() => Route.layout(), 60);
@@ -143,7 +127,7 @@ const Summit = (() => {
   /* ---------- Letters ---------- */
   const opened = () => Store.get("letters", []);
   function openLetters() {
-    if (!App.isYes()) { U.toast("Se abre en la cumbre…", "🔒"); return; }
+    if (!App.unlocked()) { U.toast("Se abre en la cumbre…", "🔒"); return; }
     const wrap = U.$("#envelopes");
     const o = new Set(opened());
     wrap.innerHTML = U.list(LETTERS).map((c, i) => `
@@ -185,7 +169,7 @@ const Summit = (() => {
   /* ---------- Bucket list ---------- */
   const done = () => Store.get("bucket", []);
   function openBucket() {
-    if (!App.isYes()) { U.toast("Se abre en la cumbre…", "🔒"); return; }
+    if (!App.unlocked()) { U.toast("Se abre en la cumbre…", "🔒"); return; }
     const ul = U.$("#bucket");
     const d = new Set(done());
     ul.innerHTML = U.list(ADVENTURES).map((a, i) => `
@@ -210,7 +194,7 @@ const Summit = (() => {
     const b = TICKET || {};
     const herName = U.has(CONFIG.herName) ? CONFIG.herName : "Exploradora";
     const myName = U.has(CONFIG.myName) ? CONFIG.myName : "";
-    const serial = (App.yesDate() || U.todayISO()).replace(/-/g, "");
+    const serial = (App.unlockedOn() || U.todayISO()).replace(/-/g, "");
     let bars = "";
     for (let k = 0; k < 34; k++) bars += `<i style="width:${1 + ((k * 7) % 4)}px"></i>`;
     return `
@@ -243,7 +227,7 @@ const Summit = (() => {
   }
 
   function openTicket() {
-    if (!App.isYes()) { U.toast("Se abre en la cumbre…", "🔒"); return; }
+    if (!App.unlocked()) { U.toast("Se abre en la cumbre…", "🔒"); return; }
     U.$("#ticket-wrap").innerHTML = ticketHtml();
     U.$("#ticket-hint").hidden = true;
     Modal.close("ov-backpack");
@@ -276,8 +260,6 @@ const Summit = (() => {
 
   /* ---------- Init ---------- */
   function init() {
-    U.$("#btn-yes").addEventListener("click", onYes);
-    U.$("#btn-think").onclick = onThink;
     U.$("#btn-ticket-download").addEventListener("click", downloadTicket);
 
     const summit = U.$("#summit");
@@ -287,7 +269,7 @@ const Summit = (() => {
       }, { threshold: 0.35 });
       io.observe(summit);
     } else typeMessage();
-    if (App.isYes()) { typed = true; U.$("#summit-message").textContent = CONFIG.finalMessage || ""; showAfter(false); }
+    if (App.unlocked()) { typed = true; U.$("#summit-message").textContent = CONFIG.finalMessage || ""; showAfter(false); }
   }
 
   return {

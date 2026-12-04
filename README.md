@@ -2,7 +2,7 @@
 
 A one-page, no-framework web experience (HTML + CSS + vanilla JS): a mountain trail where
 every camp is a song, with her favorite line written as a notebook note that inks itself in
-time with the music. It ends at the summit with a question.
+time with the music. It ends at the summit, where her backpack unlocks letters, a bucket list, a ticket and bonus tracks.
 
 The page text is in **Spanish on purpose** — it is written for her. Code, comments and file
 names are in English.
@@ -14,8 +14,8 @@ js/data.js        ← ALL the editable content (songs, lines, texts, places, let
 js/quote.js       ← favorite-line notes: sizes, folding, ink synced with the song
 js/player.js      ← audio engines (own mp3 / Spotify / Deezer preview) + Midnight Radio
 js/route.js       ← trail, camps, altimeter, weather, passport
-js/extras.js      ← campfire, constellation, little spiders, webs, map, trivia, "why the 4th?"
-js/summit.js      ← summit, the question, celebration, letters, bucket list, ticket
+js/extras.js      ← campfire, constellation, little spiders, webs, "why the 4th?"
+js/summit.js      ← summit message, celebration, letters, bucket list, ticket
 js/main.js        ← saved state, utilities, modals, backpack, hero, boot
 js/editor.js      ← text editor panel (?edit=1): local file or GitHub commit when deployed
 middleware.js          ← entry gate: nothing is served without the signed session cookie
@@ -38,16 +38,14 @@ Everything in `[BRACKETS]` is a placeholder. **An empty list (`[]`) hides its se
 
 | Section | What goes there |
 |---|---|
-| `CONFIG` | Names, the date you met (`metOn: "2025-08-07T16:00"`), hero texts, final message, the question, "yes" / "think about it" messages, spider secret message, constellation initials, optional `yesSong`, and `fourText` for the "why the 4th?" stop. |
+| `CONFIG` | Names, the date you met (`metOn: "2025-08-07T16:00"`), hero texts, `routeIntro` (the note at the start of the trail), final summit message, spider secret message, constellation initials, and `fourText` for the "why the 4th?" stop. |
 | `SONGS` | The route, **in order** (one camp each). `favoriteLine` is the big handwritten line, `why` is "por qué me recuerda a ti", `moment` is "cuándo / qué estaba pasando". `altitude` is display text, `stamp` is the passport emoji. |
-| `BONUS_SONGS` | Hidden tracks, shown below the summit and in the Radio **only after the "yes"**. |
+| `BONUS_SONGS` | Hidden tracks, shown below the summit and in the Radio **only once she reaches the summit**. |
 | `CAMPFIRE_REASONS` | 10–20 things you like about her; they pop out as sparks. |
 | `CONSTELLATION` | 6–10 short memories; touching them all draws a heart. |
-| `PLACES` | Map pins. `kind: "visited"` (📍) or `kind: "planned"` (⛰️, joined with a dotted line). |
-| `LETTERS` | "Ábrela cuando…" letters, unlocked after the "yes". `\n` makes a line break. |
+| `LETTERS` | "Ábrela cuando…" letters, unlocked at the summit. `\n` makes a line break. |
 | `ADVENTURES` | Bucket list she can tick off. |
 | `TICKET` | Pass for the first adventure: destination, date, what it includes. |
-| `TRIVIA` | Optional questions; `correct` is the **0-based** index of the right option. |
 | `SPIDER_NOTES` | 5 short notes for the hidden little spiders. |
 
 ### Entry gate (real protection)
@@ -68,7 +66,7 @@ Typing our date (`GATE_CODE`, e.g. `0412`) calls `/api/login`, which sets an `Ht
 
 Add `?edit=1` to any page URL and tap **✎ Editar textos**. The side panel lists every editable text
 (messages, each camp's moment / why / favorite line, campfire, constellation, letters, bucket list,
-ticket, trivia, spider notes) and flags what is still a `[placeholder]`.
+ticket, spider notes) and flags what is still a `[placeholder]`.
 
 - **Locally** (`npm run dev`): **Guardar** writes straight into `js/data.js`, keeping comments and format.
 - **On the deployed site** (e.g. from your phone): pass the gate, then the panel asks for
@@ -108,7 +106,6 @@ The "Escucharla completa en Deezer ↗" link is always shown.
 - `cover`: square image (e.g. `img/song1.jpg`); empty draws a generic cover.
 - `photo`: optional polaroid hanging from a spider web.
 - Keep images light (< 300 KB); <https://squoosh.app> compresses them for free.
-- Lat/lng for `PLACES`: right-click the spot in Google Maps and copy the two numbers.
 
 ---
 
@@ -149,7 +146,7 @@ Open <http://127.0.0.1:8765>. No dependencies to install. The dev server also se
 
 Opening `index.html` directly (file://) also works, just without Spotify.
 
-The map, confetti and ticket download load libraries from a CDN, so they need internet;
+Confetti and the ticket download load libraries from a CDN, so they need internet;
 everything else works offline.
 
 ---
@@ -198,7 +195,7 @@ python3 -m venv .venv-anim
 
 ## 6. Before sending it: reset the adventure
 
-Testing saves stamps, spiders, opened letters and even the "yes". Open the page with
+Testing saves stamps, spiders, opened letters and whether the summit was reached. Open the page with
 `?reset=1` **in every browser you tested in**:
 
 ```
@@ -218,6 +215,6 @@ Her progress is saved in her own browser, so she continues where she left off.
 ### Little details
 
 - **Long-press the background** to shoot a spider web. The 5 little spiders hide in the hero,
-  some camps, the campfire and the side trails.
-- **The backpack** (bottom right) always has a "go to the summit" shortcut: no extra blocks the question.
+  some camps, the campfire and the footer.
+- **The backpack** (bottom right) always has a "go to the summit" shortcut: no extra blocks the way up.
 - **🔊** (top right) mutes everything. Reduced-motion settings simplify the animations.

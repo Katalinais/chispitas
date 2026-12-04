@@ -108,8 +108,8 @@ const Bus = (() => {
 
 /* ---------- Adventure state ---------- */
 const App = {
-  isYes: () => !!Store.get("yes", null),
-  yesDate: () => Store.get("yes", null),
+  unlocked: () => !!Store.get("summit", null),   // she reached the summit: letters, bucket list, ticket and bonus open
+  unlockedOn: () => Store.get("summit", null),
   isMuted: () => !!Store.get("muted", false),
 };
 
@@ -216,15 +216,13 @@ const Backpack = (() => {
     const stamps = Route.stampCount();
     const totalSpiders = Extras.spiderTotal();
     const found = Extras.spidersFound();
-    const yes = App.isYes();
+    const yes = App.unlocked();
     const lockText = "Se abre en la cumbre…";
     return [
       { id: "summit", icon: "⛰️", label: "Ir a la cumbre", show: true, action: () => { Modal.close("ov-backpack"); U.scrollTo("#summit"); } },
       { id: "passport", icon: "🛂", label: "Pasaporte", meta: `${stamps}/${SONGS.length} sellos`, show: SONGS.length > 0, action: () => Route.openPassport() },
       { id: "radio", icon: "📻", label: "Radio", meta: Player.isPlaying() ? "sonando…" : "de medianoche", show: SONGS.length > 0, action: () => Player.openRadio() },
-      { id: "map", icon: "🗺️", label: "Mapa", show: U.list(PLACES).length > 0, action: () => { Modal.close("ov-backpack"); U.scrollTo("#places"); } },
       { id: "spiders", icon: "🕷️", label: "Arañitas", meta: `${found}/${totalSpiders} encontradas`, show: totalSpiders > 0, action: () => Extras.spiderInfo() },
-      { id: "trivia", icon: "🏅", label: "Trivia", show: U.list(TRIVIA).length > 0, action: () => { Modal.close("ov-backpack"); U.scrollTo("#trivia"); } },
       { id: "bonus", icon: yes ? "💿" : "🔒", label: "Pistas bonus", meta: yes ? `${BONUS.length} canciones ocultas` : lockText, locked: !yes, show: BONUS.length > 0, action: () => { if (!yes) { U.toast(lockText, "🔒"); return; } Modal.close("ov-backpack"); U.scrollTo("#bonus"); } },
       { id: "letters", icon: yes ? "✉️" : "🔒", label: "Cartas", meta: yes ? `${Summit.lettersOpened()}/${LETTERS.length} abiertas` : lockText, locked: !yes, show: U.list(LETTERS).length > 0, action: () => Summit.openLetters() },
       { id: "bucket", icon: yes ? "📝" : "🔒", label: "Aventuras", meta: yes ? `${Summit.bucketDone()}/${ADVENTURES.length} vividas` : lockText, locked: !yes, show: U.list(ADVENTURES).length > 0, action: () => Summit.openBucket() },
@@ -234,7 +232,7 @@ const Backpack = (() => {
 
   function render() {
     const wrap = U.$("#inventory");
-    const justUnlocked = App.isYes() && !Store.get("unlockSeen", false);
+    const justUnlocked = App.unlocked() && !Store.get("unlockSeen", false);
     const list = items();
     wrap.innerHTML = list.map((it) => `
       <button class="inv-item ${it.locked ? "locked" : ""} ${justUnlocked && ["bonus", "letters", "bucket", "ticket"].includes(it.id) ? "just-unlocked" : ""}"
@@ -243,7 +241,7 @@ const Backpack = (() => {
         <span class="inv-label">${U.esc(it.label)}</span>
         ${it.meta ? `<span class="inv-meta">${U.esc(it.meta)}</span>` : ""}
       </button>`).join("");
-    U.$("#bp-sub").textContent = App.isYes()
+    U.$("#bp-sub").textContent = App.unlocked()
       ? "La mochila brilla: hay cosas nuevas adentro 💜"
       : "Todo lo que llevas en la expedición.";
     U.$$(".inv-item", wrap).forEach((btn) => {
@@ -264,7 +262,7 @@ const Backpack = (() => {
   function refreshBadge() {
     const badge = U.$("#backpack-badge");
     const fab = U.$("#btn-backpack");
-    const glow = App.isYes() && !Store.get("unlockSeen", false);
+    const glow = App.unlocked() && !Store.get("unlockSeen", false);
     fab.classList.toggle("glow", glow);
     badge.hidden = !glow;
     badge.textContent = glow ? "!" : "";
@@ -278,7 +276,7 @@ const Backpack = (() => {
       const t = e.target.closest('[data-open="backpack"]');
       if (t) open();
     });
-    ["stamps", "spiders", "yes", "player", "letters", "bucket"].forEach((evt) =>
+    ["stamps", "spiders", "unlocked", "player", "letters", "bucket"].forEach((evt) =>
       Bus.on(evt, () => { refreshBadge(); if (!U.$("#ov-backpack").hidden) render(); }));
     refreshBadge();
   }
@@ -337,9 +335,6 @@ const Hero = (() => {
       Store.set("started", true);
       U.scrollTo("#route");
     });
-    const side = U.$("#link-trails");
-    const hasSide = U.list(PLACES).length > 0 || U.list(TRIVIA).length > 0;
-    if (!hasSide) side.hidden = true;
   }
 
   return { applyConfig, init() { counter(); parallax(); startButton(); } };

@@ -18,8 +18,7 @@
   const CONFIG_LABELS = {
     herName: "Su nombre", myName: "Mi nombre", herNickname: "Su apodo", metOn: "Nos conocimos (AAAA-MM-DDTHH:MM)",
     heroTitle: "Título de la portada", heroSubtitle: "Subtítulo de la portada", summitAltitude: "Altitud de la cumbre",
-    finalMessage: "Mensaje final (antes de la pregunta)", finalQuestion: "La pregunta", yesMessage: "Mensaje después del sí",
-    thinkMessage: "Mensaje de “necesito pensarlo”", spiderSecretMessage: "Mensaje secreto de las arañitas",
+    finalMessage: "Mensaje final de la cumbre", routeIntro: "Explicación al inicio del camino", spiderSecretMessage: "Mensaje secreto de las arañitas",
     initials: "Iniciales en el corazón", initialsCaption: "Frase debajo de las iniciales", fourText: "Texto de “¿Por qué el 4?”",
   };
   const SONG_LABELS = { moment: "Cuándo / qué estaba pasando", why: "Por qué me recuerda a ti", favoriteLine: "Frase favorita" };
@@ -30,11 +29,9 @@
     { id: "BONUS_SONGS", title: "Pistas bonus", group: true, pick: (p) => BONUS_LABELS[p[2]] },
     { id: "CAMPFIRE_REASONS", title: "Fogata (cosas que me gustan de ti)", pick: (p) => `Chispa ${p[1] + 1}` },
     { id: "CONSTELLATION", title: "Constelación (recuerdos)", pick: (p) => `Recuerdo ${p[1] + 1} · ${p[2] === "title" ? "título" : "detalle"}` },
-    { id: "PLACES", title: "Mapa", pick: (p) => ({ name: `Lugar ${p[1] + 1} · nombre`, note: `Lugar ${p[1] + 1} · nota` })[p[2]] },
     { id: "LETTERS", title: "Cartas “Ábrela cuando…”", pick: (p) => ({ openWhen: `Carta ${p[1] + 1} · ábrela cuando`, text: `Carta ${p[1] + 1} · texto` })[p[2]] },
     { id: "ADVENTURES", title: "Aventuras pendientes", pick: (p) => `Aventura ${p[1] + 1}` },
     { id: "TICKET", title: "Boleto", pick: (p) => ({ destination: "Destino", date: "Fecha", includes: "Incluye" })[p[1]] },
-    { id: "TRIVIA", title: "Trivia", pick: (p) => p[2] === "question" ? `Pregunta ${p[1] + 1}` : p[2] === "options" ? `Pregunta ${p[1] + 1} · opción ${p[3] + 1}` : null },
     { id: "SPIDER_NOTES", title: "Mensajitos de las arañitas", pick: (p) => `Arañita ${p[1] + 1}` },
   ];
 

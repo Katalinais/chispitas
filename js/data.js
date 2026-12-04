@@ -15,14 +15,10 @@ const CONFIG = {
   metOn: "2025-08-07T16:00",          // YYYY-MM-DD, optionally with time: "2025-08-07T16:00"
   heroTitle: "Una ruta hecha de canciones",
   heroSubtitle: "Cada una me recuerda a ti. Acompáñame hasta la cumbre.",
+  // Note at the start of the trail explaining what the route is.
+  routeIntro: "Este camino está hecho con todas las canciones que, en los diferentes momentos de nuestra historia, me hicieron pensar en ti. Cada campamento es una de ellas: lo que estaba pasando en ese momento, la frase que no me podía sacar de la cabeza y por qué me recuerda a ti. Súbelo sin prisa, que vamos juntas hasta la cumbre.",
   summitAltitude: "5.200 m",               // altitude shown at the summit on the altimeter
-  finalMessage: "[Mensaje antes de la pregunta. Aparece letra por letra en la cumbre, así que puede ser de dos o tres frases.]",
-  finalQuestion: "¿Quieres ser mi novia?",
-  yesMessage: "[Mensaje cuando dice que sí]",
-  thinkMessage: "Tómate tu tiempo, aquí te espero 💜",
-  // Song that plays after the "yes" (optional). Path to an mp3, or "" for none.
-  yesSong: "",
-  yesSongStartSeconds: 0,
+  finalMessage: "[Mensaje final. Aparece letra por letra en la cumbre, así que puede ser de dos o tres frases.]",
   // Secret message shown after finding the 5 little spiders.
   spiderSecretMessage: "[Mensaje secreto: encontraste todas las arañitas. Tu sentido arácnido es real.]",
   // Initials inside the constellation heart. "AB + BC" (shared middle letter) animates:
@@ -278,18 +274,18 @@ const SONGS = [
     why: "Te lo dije alguna vez, contigo sentí que la vida me había dado incluso más de lo que alguna vez me atreví a pedir. Realmente creo que estás hecha para mí, que hay algo en ti que encaja de una manera que nunca habría sabido explicar. Y espero poder ser para ti eso mismo que tú eres para mí, alguien con quien sientas que la vida te sorprendió de la manera más bonita.",
     photo: ""
   },
-  // ---- Camp 16 ---- (line plays 0:11.84–0:37.23, synced with lyrics)  · note: whole song?
+  // ---- Camp 16 ---- (line plays 1:02.42–1:24.96, synced with lyrics)  · note: whole song?
   {
     title: "Tú de Qué Vas", artist: "Franco De Vita",
     moment: "[Cuándo / qué estaba pasando]",
     altitude: "3.250 m",
     stamp: "🕷️",
     cover: "",
-    audio: "", startSeconds: 11.84, endSeconds: 37.23,
+    audio: "", startSeconds: 62.42, endSeconds: 84.96,
     deezer: "https://www.deezer.com/track/13245772",
     spotify: "https://open.spotify.com/track/7amQluC4Fu6q8OYJOyPO3y",
-    favoriteLine: "Si me dieran a elegir una vez más te elegiría sin pensarlo, es que no hay nada que pensar, que no existe ni motivo ni razón, para dudarlo ni un segundo, porque tu has sido lo mejor que tocó este corazón",
-    lineTimes: [[11.84, 0], [16.1, 8], [19.81, 12], [22.99, 19], [32.21, 31]], // [line start (s), index of its first word]
+    favoriteLine: "Si no hay un minuto de mi tiempo que no me pasas por el pensamiento, y todavía preguntas si te quiero. Si esto no es querer, entonces dime tú lo que será",
+    lineTimes: [[62.42, 0], [68.12, 8], [74.26, 15], [79.52, 21]], // [line start (s), index of its first word]
     why: "Si me dieran la oportunidad de volver a empezar, volvería a elegirte. Porque cada día encuentro más razones para querer seguir compartiendo mi vida contigo. No tengo que pensarlo demasiado ni buscar motivos, simplemente sé que eres alguien con quien quiero estar.",
     photo: ""
   },
@@ -447,7 +443,7 @@ const SONGS = [
 
 /* ---------------------------------------------------------------------
    BONUS_SONGS — hidden tracks, like the ones at the end of an album.
-   They show up below the summit (and in the Radio) ONLY after the "yes".
+   They show up below the summit (and in the Radio) ONLY once she reaches the summit.
    Same fields as above, without altitude or stamp. Use [] to hide them.
    --------------------------------------------------------------------- */
 const BONUS_SONGS = [
@@ -503,16 +499,8 @@ const CONSTELLATION = [
   { title: "Legos", text: "Me hace muy feliz remontarme solo unas tardes atrás, porque me recuerda como de a pocos hemos ido construyendo esto tan lindo, esa tarde se sintió como si todo encajara a la perfección." },
 ];
 
-/* Map. kind: "visited" (📍 we've been there / reminds me of you) or "planned" (⛰️ I want to go with you).
-   To get lat/lng: right-click the place in Google Maps → copy the numbers. */
-const PLACES = [
-  { name: "[Lugar donde estuvimos]", lat: 4.711, lng: -74.072, kind: "visited", note: "[Qué pasó ahí]", photo: "" },
-  { name: "[Otro lugar nuestro]",    lat: 5.535, lng: -73.367, kind: "visited", note: "[Qué pasó ahí]", photo: "" },
-  { name: "[Montaña a la que iremos]", lat: 6.437, lng: -72.334, kind: "planned", note: "[Por qué quiero ir contigo]" },
-  { name: "[Otro destino pendiente]",  lat: 4.6,   lng: -75.5,   kind: "planned", note: "[Por qué quiero ir contigo]" },
-];
 
-/* "Open when…" letters — unlocked after the yes. */
+/* "Open when…" letters — unlocked at the summit. */
 const LETTERS = [
   { openWhen: "Ábrela cuando me extrañes", text: "[...]" },
   { openWhen: "Ábrela cuando tengas un mal día", text: "[...]" },
@@ -535,12 +523,6 @@ const TICKET = {
   includes: "[Ej: termo de chocolate, playlist y yo]",
 };
 
-/* Optional trivia. "correct" is the index of the right option, starting at 0. */
-const TRIVIA = [
-  { question: "[¿Dónde nos conocimos?]", options: ["[Opción A]", "[Opción B]", "[Opción C]"], correct: 1 },
-  { question: "[¿Cuál fue la primera canción que te mandé?]", options: ["[Opción A]", "[Opción B]", "[Opción C]"], correct: 0 },
-  { question: "[¿Qué pedí la primera vez que comimos juntos?]", options: ["[Opción A]", "[Opción B]", "[Opción C]"], correct: 2 },
-];
 
 /* 5 short notes for the little spiders hidden around the page. */
 const SPIDER_NOTES = [

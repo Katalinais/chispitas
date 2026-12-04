@@ -83,7 +83,7 @@ const Route = (() => {
 
     if (!stops.children.length) U.$(".route-title-wrap").hidden = true;
 
-    // Bonus tracks: below the summit, visible only after the yes
+    // Bonus tracks: below the summit, visible only once the summit is reached
     const bonusWrap = U.$("#bonus-stops");
     if (bonusWrap && BONUS.length) {
       bonusWrap.innerHTML = BONUS.map((c, k) => campHtml(c, n + k, BONUS.length, k + 1)).join("");
@@ -146,6 +146,7 @@ const Route = (() => {
     drawn.setAttribute("d", d);
     pathLen = drawn.getTotalLength();
     drawn.style.strokeDasharray = `${pathLen}`;
+    Decor.draw({ w, stops, pts, mobile, drawn, pathLen });
     onScroll();
   }
 
@@ -160,6 +161,7 @@ const Route = (() => {
     const drawn = U.$("#trail-drawn");
     if (pathLen) {
       drawn.style.strokeDashoffset = `${pathLen * (1 - p)}`;
+      Decor.reveal(pathLen * (1 - p));
       const hiker = U.$("#trail-hiker");
       if (progress > 0.002 && progress < 0.998) {
         const pt = drawn.getPointAtLength(pathLen * progress);
@@ -359,10 +361,228 @@ const Route = (() => {
 
   function showBonus() {
     const sec = U.$("#bonus");
-    if (sec && BONUS.length && App.isYes()) sec.hidden = false;
+    if (sec && BONUS.length && App.unlocked()) sec.hidden = false;
   }
 
   return { init, layout, stampCount, openPassport, showBonus, progress: () => progress };
+})();
+
+/* ---------- Trail decorations ----------
+   Little things along the climb, themed by altitude:
+   low  → flowers, mushrooms, butterflies     mid → ferns, lanterns, a tent, fireflies
+   high → snowy rocks, cairns, prayer flags, twinkling stars
+   Plus a signpost before every stop, a tree with the initials carved in it, and two sets of
+   footprints walking side by side that appear as the trail draws itself.
+   Seeded randomness: re-layouts (resize, opening a <details>) keep the same scenery. */
+const Decor = (() => {
+  const SIZES = {
+    flower: [14, 28], tulip: [11, 28], mushroom: [22, 22], grass: [26, 17], fern: [24, 32], rock: [36, 20],
+    snowrock: [38, 25], cairn: [24, 32], lantern: [14, 30], tent: [46, 33], flags: [120, 41], heartstone: [18, 15],
+  };
+  const ZONES = {
+    low: { side: ["flower", "tulip", "flower", "mushroom", "grass", "flower", "heartstone", "tulip"], gap: ["flower", "tulip", "grass", "mushroom", "flower"], ground: "#2c2350" },
+    mid: { side: ["fern", "rock", "lantern", "fern", "grass", "mushroom", "tent", "heartstone"], gap: ["fern", "rock", "grass", "lantern"], ground: "#251d45" },
+    high: { side: ["snowrock", "cairn", "snowrock", "rock", "heartstone", "cairn"], gap: ["snowrock", "cairn", "rock"], ground: "#1e1839" },
+  };
+  const BLOOMS = ["#b48be8", "#f2a65a", "#d7263d", "#f7d08a", "#f5f0ff", "#e98bb5"];
+  const seen = new Set(); // keys already revealed, so a re-layout doesn't replay the pop-in
+  let io = null;
+
+  function rng(seed) { // mulberry32
+    return () => {
+      seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const pick = (r, list) => list[Math.floor(r() * list.length)];
+  const zoneOf = (t) => (t < 0.34 ? "low" : t < 0.67 ? "mid" : "high");
+
+  // One drawing standing on the ground at (x, groundY)
+  function item(name, x, groundY, scale, key, r) {
+    const [w, h] = SIZES[name];
+    const W = w * scale, H = h * scale;
+    const color = name === "grass" || name === "fern" ? "#3f6a4a" : pick(r, BLOOMS);
+    const sway = name === "flower" || name === "tulip" || name === "grass" || name === "fern";
+    return `<svg class="deco${sway ? " sway" : ""}" data-k="${key}" style="left:${(x - W / 2).toFixed(1)}px;top:${(groundY - H).toFixed(1)}px;width:${W.toFixed(1)}px;height:${H.toFixed(1)}px;color:${color};--d:${(r() * 3).toFixed(2)}s"><use href="#d-${name}"/></svg>`;
+  }
+
+  // Items spread along a strip [x0, x1] without overlapping much
+  function cluster(names, x0, x1, groundY, keyBase, r, big = 1) {
+    const slots = names.length;
+    const step = (x1 - x0) / slots;
+    return names.map((n, k) => item(n, x0 + step * (k + 0.2 + r() * 0.6), groundY + r() * 4, (0.85 + r() * 0.45) * big, `${keyBase}-${k}`, r)).join("");
+  }
+
+  function floaters(zone, x0, x1, y0, y1, count, keyBase, r) {
+    let out = "";
+    for (let k = 0; k < count; k++) {
+      const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0);
+      const style = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--d:${(r() * 6).toFixed(2)}s;--t:${(5 + r() * 5).toFixed(2)}s`;
+      if (zone === "low") {
+        if (k > 1) break;
+        out += `<svg class="deco fly butterfly" data-k="${keyBase}-f${k}" style="${style};color:${pick(r, BLOOMS)}"><use href="#d-butterfly"/></svg>`;
+      } else if (zone === "mid") {
+        out += `<i class="deco fly firefly" data-k="${keyBase}-f${k}" style="${style}"></i>`;
+      } else {
+        out += `<i class="deco fly twinkle" data-k="${keyBase}-f${k}" style="${style}">✦</i>`;
+      }
+    }
+    return out;
+  }
+
+  function tree(x, groundY, height, key) {
+    const raw = (typeof CONFIG !== "undefined" && U.has(CONFIG.initials) ? CONFIG.initials : "").replace(/\s+/g, "");
+    const W = height * 0.72;
+    return `<svg class="deco carved-tree" data-k="${key}" viewBox="0 0 90 125" style="left:${(x - W / 2).toFixed(1)}px;top:${(groundY - height).toFixed(1)}px;width:${W.toFixed(1)}px;height:${height}px">
+      <path d="M36 125 Q38 90 36 62 H54 Q52 90 56 125Z" fill="#5a3d33"/>
+      <path d="M40 72 Q38 95 40 118 M50 70 Q52 92 50 116" stroke="#47302a" stroke-width="1.4" fill="none"/>
+      <g fill="#33295a"><circle cx="45" cy="30" r="28"/><circle cx="22" cy="48" r="20"/><circle cx="68" cy="48" r="20"/><circle cx="45" cy="58" r="18"/></g>
+      <g fill="#3f3370"><circle cx="38" cy="22" r="14"/><circle cx="64" cy="38" r="11"/><circle cx="20" cy="42" r="9"/></g>
+      <path d="M45 104 Q33 96 33 88 Q33 81 39 81 Q43 81 45 85 Q47 81 51 81 Q57 81 57 88 Q57 96 45 104Z" fill="none" stroke="#f7d08a" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+      ${raw ? `<text x="45" y="93.5" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="${raw.length > 5 ? 7 : 8.5}" fill="#f7d08a">${U.esc(raw)}</text>` : ""}
+    </svg>`;
+  }
+
+  function signLabel(s) {
+    if (s.classList.contains("camp")) {
+      const i = Number(s.dataset.index);
+      const alt = SONGS[i] && U.has(SONGS[i].altitude) ? SONGS[i].altitude : "";
+      return `Camp. ${i + 1}${alt ? `<small>${U.esc(alt)}</small>` : ""}`;
+    }
+    if (s.id === "campfire") return `Fogata<small>descanso</small>`;
+    if (s.id === "constellation") return `Mirador<small>de estrellas</small>`;
+    if (s.id === "four") return `El 4<small>parada secreta</small>`;
+    return "→";
+  }
+
+  /* Footprints: two walkers side by side, revealed by a mask that follows the drawn trail */
+  function feet(drawn, pathLen, rects, w, h) {
+    const svg = U.$("#trail-svg");
+    let mask = U.$("#feet-mask");
+    if (!mask) {
+      const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+      defs.innerHTML = `<mask id="feet-mask" maskUnits="userSpaceOnUse"><path id="feet-reveal" fill="none" stroke="#fff" stroke-width="70" stroke-linecap="round"/></mask>`;
+      svg.prepend(defs);
+      mask = U.$("#feet-mask");
+    }
+    mask.setAttribute("x", 0); mask.setAttribute("y", 0); mask.setAttribute("width", w); mask.setAttribute("height", h);
+    const reveal = U.$("#feet-reveal");
+    reveal.setAttribute("d", drawn.getAttribute("d"));
+    reveal.style.strokeDasharray = `${pathLen}`;
+
+    const inside = (x, y) => rects.some((q) => x > q.x - 6 && x < q.x + q.w + 6 && y > q.y - 6 && y < q.y + q.h + 6);
+    const STEP = 30;
+    let out = "";
+    for (let L = 40, k = 0; L < pathLen - 20; L += STEP, k++) {
+      const a = drawn.getPointAtLength(L), b = drawn.getPointAtLength(Math.min(pathLen, L + 1));
+      let tx = b.x - a.x, ty = b.y - a.y;
+      const len = Math.hypot(tx, ty) || 1; tx /= len; ty /= len;
+      const nx = -ty, ny = tx;
+      const rot = (Math.atan2(tx, -ty) * 180) / Math.PI;
+      // walker A steps on even k, walker B on odd k; each alternates left/right foot
+      const off = k % 2 ? 13 : -13;
+      const foot = Math.floor(k / 2) % 2 ? 3.2 : -3.2;
+      const x = a.x + nx * (off + foot), y = a.y + ny * (off + foot);
+      if (inside(x, y)) continue;
+      out += `<use href="#d-foot" class="${k % 2 ? "foot-b" : "foot-a"}" x="-4.5" y="-7" width="9" height="14" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})"/>`;
+    }
+    const g = U.$("#trail-feet");
+    g.setAttribute("mask", "url(#feet-mask)");
+    g.innerHTML = out;
+  }
+
+  function draw({ w, stops, pts, mobile, drawn, pathLen }) {
+    const host = U.$("#trail-decor");
+    if (!host) return;
+    const trail = U.$("#trail");
+    const n = stops.length;
+    const rects = stops.map((s) => ({ x: s.offsetLeft, y: s.offsetTop, w: s.offsetWidth, h: s.offsetHeight }));
+    const treeAt = Math.max(1, Math.round(n * 0.45));
+    // desktop: the tree lives on the island of the first camp from there on
+    const treeCamp = stops.findIndex((s, k) => k >= treeAt && s.classList.contains("camp"));
+    let html = "";
+
+    stops.forEach((s, i) => {
+      const r = rng(1009 * (i + 1) + (mobile ? 7 : 0));
+      const zone = ZONES[zoneOf(n > 1 ? i / (n - 1) : 0)];
+      const zname = zoneOf(n > 1 ? i / (n - 1) : 0);
+      const q = rects[i];
+
+      // 1) The gap above this stop: signpost by the trail + a few things on the verge
+      if (i > 0) {
+        const prev = rects[i - 1];
+        const gapTop = prev.y + prev.h, gapBot = q.y;
+        const ground = gapTop + (gapBot - gapTop) * 0.62;
+        const px = pts[i + 1][0];
+        const dir = mobile ? (px < w / 2 ? 1 : -1) : (px < w / 2 ? -1 : 1);
+        const signX = px + dir * (mobile ? 46 : 62);
+        html += `<div class="deco signpost" data-k="s${i}" style="left:${signX.toFixed(1)}px;top:${ground.toFixed(1)}px">
+          <span class="sign-board" style="--tilt:${((r() - 0.5) * 8).toFixed(1)}deg">${signLabel(s)}</span></div>`;
+
+        if (mobile && i === treeAt) {
+          html += tree(px < w / 2 ? w * 0.74 : w * 0.26, gapBot - 2, Math.min(88, gapBot - gapTop - 6), "tree");
+        }
+        // verge items on the other side of the trail (avoid the sign and the tree)
+        const count = mobile ? 3 : 4;
+        const far = mobile ? [px < w / 2 ? w * 0.42 : w * 0.08, px < w / 2 ? w * 0.96 : w * 0.6]
+                           : [px < w / 2 ? px + 40 : px - 280, px < w / 2 ? px + 280 : px - 40];
+        const names = Array.from({ length: count }, () => pick(r, zone.gap));
+        if (i !== treeAt || !mobile) html += cluster(names, far[0], far[1], ground, `g${i}`, r);
+        html += floaters(zname, Math.max(0, Math.min(far[0], far[1])), Math.min(w - 20, Math.max(far[0], far[1])), gapTop + 6, ground - 30, mobile ? 3 : 4, `g${i}`, r);
+      }
+
+      // 2) Desktop: a small floating island with a scene in the empty half beside each camp
+      if (!mobile && s.classList.contains("camp")) {
+        const right = s.classList.contains("side-left");
+        const iw = Math.min(250, w * 0.26);
+        const cx = right ? w - iw / 2 - 6 : iw / 2 + 6;
+        const ground = q.y + q.h * (0.38 + r() * 0.3);
+        html += `<svg class="deco island" data-k="i${i}" viewBox="0 0 100 30" preserveAspectRatio="none" style="left:${(cx - iw / 2).toFixed(1)}px;top:${(ground - 3).toFixed(1)}px;width:${iw.toFixed(1)}px;height:${Math.round(iw * 0.16)}px">
+          <path d="M2 4 Q50 -2 98 4 Q92 16 70 22 Q55 30 46 26 Q28 22 12 14 Q3 9 2 4Z" fill="${zone.ground}"/>
+          <path d="M2 4 Q50 -2 98 4" stroke="${zname === "high" ? "#f5f0ff" : "#4f7a4a"}" stroke-width="2.2" fill="none" opacity=".8"/></svg>`;
+        const withTree = i === treeCamp;
+        const names = Array.from({ length: withTree ? 3 : 4 + Math.floor(r() * 2) }, () => pick(r, zone.side));
+        if (withTree) html += tree(cx, ground + 2, 150, "tree");
+        if (zname === "high" && r() < 0.5) {
+          html += item("flags", cx, ground + 1, (iw * 0.86) / 120, `i${i}-flags`, r);
+        }
+        if (withTree) { // keep the carved heart in sight: things go beside the trunk
+          html += cluster(names.slice(0, 2), cx - iw / 2 + 14, cx - 38, ground + 1, `i${i}`, r, 1.3);
+          html += cluster(names.slice(2), cx + 38, cx + iw / 2 - 14, ground + 1, `i${i}b`, r, 1.3);
+        } else html += cluster(names, cx - iw / 2 + 14, cx + iw / 2 - 14, ground + 1, `i${i}`, r, 1.45);
+        html += floaters(zname, cx - iw / 2, cx + iw / 2, ground - 120, ground - 30, 3, `i${i}`, r);
+      }
+    });
+
+    // A flock of birds crossing the middle of the climb, and a shooting star near the top
+    const birdsAt = rects[Math.max(0, Math.round(n * 0.55))];
+    if (birdsAt) html += `<div class="deco flock" data-k="birds" style="top:${(birdsAt.y - 40).toFixed(1)}px"><svg><use href="#d-bird"/></svg><svg><use href="#d-bird"/></svg><svg><use href="#d-bird"/></svg></div>`;
+    const starAt = rects[Math.max(0, Math.round(n * 0.85))];
+    if (starAt) html += `<i class="deco shooting-star" data-k="shoot" style="top:${(starAt.y - 30).toFixed(1)}px"></i>`;
+
+    host.style.height = `${trail.scrollHeight}px`;
+    host.innerHTML = html;
+    feet(drawn, pathLen, rects, w, trail.scrollHeight);
+
+    // Pop in as they scroll into view (only the first time)
+    if (io) io.disconnect();
+    const els = U.$$(".deco", host);
+    if (!("IntersectionObserver" in window) || U.reducedMotion()) { els.forEach((e) => e.classList.add("on")); return; }
+    io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("on"); seen.add(e.target.dataset.k); io.unobserve(e.target);
+    }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((e) => (seen.has(e.dataset.k) ? e.classList.add("on") : io.observe(e)));
+  }
+
+  function reveal(offset) {
+    const p = document.getElementById("feet-reveal");
+    if (p) p.style.strokeDashoffset = `${offset}`;
+  }
+
+  return { draw, reveal };
 })();
 
 /* ---------- Snow (fixed canvas; turns on near the top and at the summit) ---------- */
